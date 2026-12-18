@@ -1,0 +1,24 @@
+{
+  "name": "pfaulabs-site",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Pfau Labs website (pfaulabs.io)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && cp index.html CNAME dist/",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "lint:tsuka": "tsuka check",
+    "check": "npm run typecheck && npm run lint && npm run lint:tsuka"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "@pfaulabs/tsuka": "^0.4.0",
+    "eslint": "^9.17.0",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  }
+}
