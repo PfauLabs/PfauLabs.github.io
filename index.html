@@ -10,9 +10,10 @@
     />
     <script>
       // Set the theme before first paint: saved choice, else the system setting
+      let saved = null;
+      try { saved = localStorage.getItem("theme"); } catch {} // storage can be blocked
       document.documentElement.dataset.bsTheme =
-        localStorage.getItem("theme") ||
-        (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
     </script>
     <link rel="icon" href="/src/assets/favicon.svg" type="image/svg+xml" />
   </head>

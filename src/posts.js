@@ -6,6 +6,7 @@ const files = import.meta.glob("./posts/*.md", { eager: true, query: "?raw", imp
 export const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function parse(path, raw) {
+  raw = raw.replace(/\r\n?/g, "\n"); // CRLF checkouts on Windows
   const [, head = "", body = raw] = raw.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/) ?? [];
   const meta = {};
   for (const line of head.split("\n")) {
@@ -49,4 +50,4 @@ export function usage(name) {
 }
 
 export const fmtDate = (d) =>
-  new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+  new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });

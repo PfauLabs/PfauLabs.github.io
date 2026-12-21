@@ -13,7 +13,7 @@ const Grid = ({ items }) => (
 );
 
 export function Blog() {
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
   const q = (params.get("q") ?? "").toLowerCase();
   const shown = q ? posts.filter((p) => `${p.title} ${p.body}`.toLowerCase().includes(q)) : posts;
 
@@ -22,7 +22,16 @@ export function Blog() {
       <h1 className="display-4 fw-bold">Blog</h1>
       <p className="lead text-secondary">Notes from the lab: engine, tools, worlds.</p>
 
-      <form className="my-4" role="search">
+      <form
+        className="my-4"
+        role="search"
+        onSubmit={(e) => {
+          // HashRouter: a native GET submit would drop the #/blog fragment
+          e.preventDefault();
+          const q = new FormData(e.currentTarget).get("q").trim();
+          setParams(q ? { q } : {});
+        }}
+      >
         <input
           className="form-control form-control-lg search"
           type="search"

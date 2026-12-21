@@ -15,8 +15,10 @@ export default function Layout() {
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
     document.documentElement.dataset.bsTheme = next;
-    localStorage.setItem("theme", next);
     setTheme(next);
+    try {
+      localStorage.setItem("theme", next);
+    } catch {} // storage blocked: theme still switches, just isn't remembered
   };
   useEffect(() => {
     window.scrollTo(0, 0);
