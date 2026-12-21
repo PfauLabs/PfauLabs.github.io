@@ -1,0 +1,61 @@
+import { Link } from "react-router-dom";
+import PostCard from "../components/PostCard.jsx";
+import { posts } from "../posts.js";
+
+export default function Home() {
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-glow" aria-hidden="true" />
+        <div className="container position-relative">
+          <p className="eyebrow">Systems · Simulation · Creativity</p>
+          <h1 className="display-hero">
+            Engineered for <span className="text-grad">imagination.</span>
+          </h1>
+          <p className="lead hero-lead">
+            Building the technology behind the next generation of virtual worlds.
+          </p>
+          <div className="d-flex flex-wrap gap-3 mt-4">
+            <Link className="btn btn-primary btn-lg" to="/blog">Read the blog</Link>
+            <Link className="btn btn-outline-fg btn-lg" to="/about">About us</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="band">
+            <div className="row align-items-center g-4">
+              <div className="col-lg-7">
+                <h2 className="display-6 fw-bold">The engine and the product, together.</h2>
+                <p className="mb-0 opacity-75">
+                  The engine makes complex worlds possible, the editor makes them buildable, and
+                  Creative is where people build them together. Real players show us what to fix next.
+                </p>
+              </div>
+              <div className="col-lg-5 text-lg-end">
+                <Link className="btn btn-light btn-lg" to="/about">About the lab</Link>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head d-flex justify-content-between align-items-end">
+            <h2 className="display-6 fw-bold mb-0">From the blog</h2>
+            <Link to="/blog" className="link-arrow">All posts →</Link>
+          </div>
+          <div className="row g-4">
+            {posts.slice(0, 3).map((p) => (
+              <div className="col-md-4" key={p.slug}>
+                <PostCard post={p} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
