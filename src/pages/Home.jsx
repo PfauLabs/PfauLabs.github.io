@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
 import PostCard from "../components/PostCard.jsx";
-import { posts } from "../posts.js";
+import { useMeta } from "../components/Meta.jsx";
+import { posts } from "../content.js";
 
 export default function Home() {
+  useMeta();
   return (
     <>
       <section className="hero">

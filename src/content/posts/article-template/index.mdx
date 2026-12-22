@@ -1,0 +1,74 @@
+---
+# Copy this folder to src/content/posts/<your-slug>/, fill in the fields, write, commit.
+# Field reference: docs/CONTENT.md
+title: "Article template: every building block in one place"
+description: "One or two sentences for the catalog, search, RSS and link previews."
+authors: [andrey-pfau]          # ids = file names in src/content/team/
+date: 2026-12-22                # publication date, YYYY-MM-DD
+# updated: 2026-12-30           # optional, when you revise a published article
+tags: [Template]
+# cover: ./cover.png            # optional, relative to this file; also used for Open Graph
+status: draft                   # draft | published
+# slug: custom-url              # optional, defaults to the folder name
+---
+
+import TickBudget from "./TickBudget.jsx";
+
+This paragraph is the introduction. Reading time, the table of contents and the catalog entry are generated automatically.
+
+## Text and links
+
+Regular **Markdown**: *emphasis*, `inline code`, [links](https://pfaulabs.io), lists, and footnotes.[^method]
+
+> Quotes look like this. Numbers come with a method.
+
+<Callout type="tip" title="Callouts">
+  Use `<Callout>` with `type` set to `note`, `tip`, `warning` or `danger`. Markdown works **inside**.
+</Callout>
+
+## Code
+
+```rust title="src/tick.rs"
+fn tick(world: &mut World) {
+    let start = Instant::now();
+    world.run_schedule(Main);
+    assert!(start.elapsed() < Duration::from_millis(50), "tick over budget");
+}
+```
+
+Any language Shiki knows is highlighted; the copy button appears on hover.
+
+## Math
+
+Inline: the tick budget is $T = \frac{1000}{\text{TPS}}$ ms. Block:
+
+$$
+t_{\text{tick}}(n) = t_0 + n \cdot c \le T
+$$
+
+## Tables
+
+| Scenario | Entities | Tick, ms |
+| -------- | -------: | -------: |
+| Idle     |        0 |      0.4 |
+| Example  |   10 000 |     18.2 |
+
+## Images
+
+Put image files next to `index.mdx` and reference them relatively:
+
+![Pipeline diagram](./diagram.svg)
+
+## Interactive components
+
+Components that belong to one article live in its folder (`TickBudget.jsx` here) and are imported at the top of the file:
+
+<TickBudget />
+
+Raw HTML also works: <kbd>Ctrl</kbd> + <kbd>C</kbd>.
+
+### Smaller heading
+
+`###` headings show up nested in the table of contents.
+
+[^method]: Footnotes are collected at the end of the article.

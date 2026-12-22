@@ -1,9 +1,10 @@
 ---
-title: mc.rs: from handshake to play at 20 TPS
+title: "mc.rs: from handshake to play at 20 TPS"
 date: 2025-12-14
-author: Andrey Pfau
-excerpt: The first milestone of our Rust engine: login, chunk tickets, KeepAlive and movement on a steady 20 ticks per second.
+authors: [andrey-pfau]
+description: "The first milestone of our Rust engine: login, chunk tickets, KeepAlive and movement on a steady 20 ticks per second."
 tags: [mc.rs, Rust, ECS]
+status: published
 ---
 In December 2025 mc.rs reached its first visible milestone: a vanilla client can connect, log in and play.
 

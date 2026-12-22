@@ -6,6 +6,8 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 const nav = [
   ["/", "Home"],
   ["/blog", "Blog"],
+  ["/projects", "Projects"],
+  ["/team", "Team"],
   ["/about", "About"],
 ];
 
@@ -21,7 +23,7 @@ export default function Layout() {
     } catch {} // storage blocked: theme still switches, just isn't remembered
   };
   useEffect(() => {
-    window.scrollTo(0, 0);
+    if (!location.hash) window.scrollTo(0, 0); // keep #heading deep links
   }, [pathname]);
 
   return (
@@ -92,7 +94,10 @@ export default function Layout() {
               <h6 className="footer-h">Lab</h6>
               <ul className="list-unstyled">
                 <li><Link to="/blog">Blog</Link></li>
+                <li><Link to="/projects">Projects</Link></li>
+                <li><Link to="/team">Team</Link></li>
                 <li><Link to="/about">About</Link></li>
+                <li><a href="/rss.xml">RSS</a></li>
               </ul>
             </div>
             <div className="col-6 col-md-2">

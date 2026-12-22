@@ -1,11 +1,5 @@
-const team = [
-  {
-    name: "Andrey Pfau",
-    role: "Founder",
-    focus: "mc.rs engine, infrastructure, PfauMC",
-    projects: ["mc.rs", "PfauMC", "PfauProtect"],
-  },
-];
+import { useMeta } from "../components/Meta.jsx";
+import { TeamGrid } from "./Team.jsx";
 
 const values = [
   ["Understand deeply", "Measure, read the source, write down why. Numbers always come with a method."],
@@ -14,9 +8,8 @@ const values = [
   ["Open foundations", "Libraries, plugins and tools others can study, extend and reuse."],
 ];
 
-const initials = (n) => n.split(" ").map((w) => w[0]).join("");
-
 export default function About() {
+  useMeta("About");
   return (
     <>
       <section className="container page">
@@ -37,25 +30,7 @@ export default function About() {
             <h2 className="display-6 fw-bold">Team</h2>
             <p className="text-secondary">Who works on what.</p>
           </div>
-          <div className="row g-4">
-            {team.map((m, i) => (
-              <div className="col-sm-6 col-lg-4" key={i}>
-                <div className="person h-100">
-                  <span className={`avatar grad-${["green", "violet", "orange", "blue"][i % 4]}`}>
-                    {initials(m.name)}
-                  </span>
-                  <h3 className="h5 fw-bold mb-0 mt-3">
-                    {m.name}
-                  </h3>
-                  <p className="text-primary mb-2">{m.role}</p>
-                  <p className="text-secondary small">{m.focus}</p>
-                  <div className="d-flex flex-wrap gap-2">
-                    {m.projects.map((p) => <span className="tag-pill" key={p}>{p}</span>)}
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          <TeamGrid />
         </div>
       </section>
 

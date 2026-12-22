@@ -1,9 +1,10 @@
 ---
-title: How PfauProtect records who changed the world
+title: "How PfauProtect records who changed the world"
 date: 2026-08-21
-author: Andrey Pfau
-excerpt: An append-only journal, item provenance and restore — the trust layer behind collective building.
+authors: [andrey-pfau]
+description: "An append-only journal, item provenance and restore — the trust layer behind collective building."
 tags: [PfauProtect, Infrastructure]
+status: published
 ---
 Building together needs trust: you should be able to find out what changed, who changed it, and put it back.
 

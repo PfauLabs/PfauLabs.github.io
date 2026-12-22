@@ -1,0 +1,10 @@
+# File name = profile URL: /team/andrey-pfau. Field reference: docs/CONTENT.md
+name: Andrey Pfau
+role: Founder
+focus: mc.rs engine, infrastructure, PfauMC
+bio: ""
+# github: username          # enables avatar + "GitHub" link
+# avatar: /avatars/andrey-pfau.jpg   # optional: file in public/avatars/ or a full URL; default is the GitHub avatar
+links: []
+# - { label: Website, url: https://example.com }
+repos: []                   # owner/name of public repos to show on the profile
