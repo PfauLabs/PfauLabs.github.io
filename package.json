@@ -4,20 +4,32 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/postbuild.js",
     "preview": "vite preview",
-    "build:html": "vite build && node scripts/inline.js"
+    "check": "node -e \"import('./scripts/content.js').then(c=>{const t=c.loadTeam();c.loadPosts(t,{drafts:true});c.loadProjects(t);console.log('content: ok')})\"",
+    "github": "node scripts/github.js",
+    "build:html": "vite build --mode single && node scripts/inline.js"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",
-    "marked": "^18.4.0",
+    "katex": "^0.19.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.7"
+    "react-router-dom": "^7.18.7",
+    "rehype-mdx-import-media": "^1.4.0",
+    "rehype-slug": "^6.0.0",
+    "shiki": "^4.8.1"
   },
   "devDependencies": {
+    "@mdx-js/rollup": "^3.1.1",
+    "@shikijs/rehype": "^4.8.1",
     "@vitejs/plugin-react": "^6.3.0",
+    "rehype-katex": "^7.0.1",
+    "remark-frontmatter": "^5.0.0",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
     "sass": "^1.108.2",
-    "vite": "^8.4.0"
+    "vite": "^8.4.0",
+    "yaml": "^2.9.1"
   }
 }

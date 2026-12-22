@@ -5,6 +5,8 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * *" # daily: refresh GitHub stars/forks/updates on the site
 
 permissions:
   contents: read
@@ -26,6 +28,18 @@ jobs:
           cache: npm
 
       - run: npm ci --no-audit --no-fund
+
+      # Last successful GitHub snapshot; falls back to the committed src/content/github.json
+      - uses: actions/cache@v4
+        with:
+          path: src/content/github.json
+          key: github-data-${{ github.run_id }}
+          restore-keys: github-data-
+
+      # Never fails the build: repos that can't be fetched keep their cached data
+      - run: npm run github
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - run: npm run build
 
