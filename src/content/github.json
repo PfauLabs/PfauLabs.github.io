@@ -1,4 +1,36 @@
 {
+  "deadlysunset/sudoku.koplugin": {
+    "name": "sudoku.koplugin",
+    "fullName": "DeadlySunset/sudoku.koplugin",
+    "description": "Sudoku plugin for KOReader (Kindle, Kobo…): digit-first input, notes, 180 puzzles, custom backgrounds",
+    "homepage": "",
+    "url": "https://github.com/DeadlySunset/sudoku.koplugin",
+    "language": "Lua",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-13T08:45:27Z",
+    "topics": [
+      "e-ink",
+      "kindle",
+      "koreader",
+      "koreader-plugin",
+      "sudoku"
+    ],
+    "fetchedAt": "2026-12-22T11:54:25.246Z"
+  },
+  "deadlysunset/zengarden.koplugin": {
+    "name": "zengarden.koplugin",
+    "fullName": "DeadlySunset/zengarden.koplugin",
+    "description": "Zen Garden — a quiet Japanese garden builder plugin for KOReader (Kindle, Kobo, PocketBook)",
+    "homepage": "",
+    "url": "https://github.com/DeadlySunset/zengarden.koplugin",
+    "language": "Lua",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-16T13:04:18Z",
+    "topics": [],
+    "fetchedAt": "2026-12-22T11:54:25.330Z"
+  },
   "pfaulabs/bluemap-folia-regions": {
     "name": "bluemap-folia-regions",
     "fullName": "PfauLabs/bluemap-folia-regions",
@@ -10,7 +42,7 @@
     "forks": 11,
     "pushedAt": "2026-02-09T00:54:10Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T11:08:09.984Z"
+    "fetchedAt": "2026-12-22T11:54:25.627Z"
   },
   "pfaulabs/deslop-jvm-core": {
     "name": "deslop-jvm-core",
@@ -29,7 +61,7 @@
       "kotlin",
       "linter"
     ],
-    "fetchedAt": "2026-12-22T11:08:09.900Z"
+    "fetchedAt": "2026-12-22T11:54:25.226Z"
   },
   "pfaulabs/jakiri": {
     "name": "jakiri",
@@ -53,7 +85,7 @@
       "semantic-analysis",
       "static-analysis"
     ],
-    "fetchedAt": "2026-12-22T11:08:09.908Z"
+    "fetchedAt": "2026-12-22T11:54:25.231Z"
   },
   "pfaulabs/korsai": {
     "name": "korsai",
@@ -64,7 +96,7 @@
     "language": "Rust",
     "stars": 9,
     "forks": 0,
-    "pushedAt": "2026-12-22T11:04:49Z",
+    "pushedAt": "2026-12-22T11:22:22Z",
     "topics": [
       "ai-slop",
       "code-quality",
@@ -76,7 +108,7 @@
       "semantic-analysis",
       "static-analysis"
     ],
-    "fetchedAt": "2026-12-22T11:08:09.919Z"
+    "fetchedAt": "2026-12-22T11:54:25.228Z"
   },
   "pfaulabs/kotachi": {
     "name": "kotachi",
@@ -101,7 +133,7 @@
       "semantic-analysis",
       "static-analysis"
     ],
-    "fetchedAt": "2026-12-22T11:08:09.888Z"
+    "fetchedAt": "2026-12-22T11:54:25.231Z"
   },
   "pfaulabs/linters-agent-plugins": {
     "name": "linters-agent-plugins",
@@ -121,7 +153,7 @@
       "deslop",
       "linter"
     ],
-    "fetchedAt": "2026-12-22T11:08:09.922Z"
+    "fetchedAt": "2026-12-22T11:54:25.254Z"
   },
   "pfaulabs/mcrs": {
     "name": "mcrs",
@@ -132,7 +164,7 @@
     "language": "Rust",
     "stars": 82,
     "forks": 20,
-    "pushedAt": "2026-12-22T10:56:48Z",
+    "pushedAt": "2026-12-22T11:25:52Z",
     "topics": [
       "bevy",
       "bevy-engine",
@@ -152,7 +184,7 @@
       "wgpu",
       "worldgen"
     ],
-    "fetchedAt": "2026-12-22T11:08:09.894Z"
+    "fetchedAt": "2026-12-22T11:54:25.246Z"
   },
   "pfaulabs/pfaumc-voice-server": {
     "name": "pfaumc-voice-server",
@@ -165,7 +197,7 @@
     "forks": 0,
     "pushedAt": "2026-07-13T03:57:42Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T11:08:10.270Z"
+    "fetchedAt": "2026-12-22T11:54:25.236Z"
   },
   "pfaulabs/pfauprotect": {
     "name": "PfauProtect",
@@ -178,7 +210,7 @@
     "forks": 0,
     "pushedAt": "2026-12-22T09:48:50Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T11:08:09.899Z"
+    "fetchedAt": "2026-12-22T11:54:25.231Z"
   },
   "pfaulabs/tsuka": {
     "name": "tsuka",
@@ -203,7 +235,7 @@
       "tsrs",
       "typescript"
     ],
-    "fetchedAt": "2026-12-22T11:08:09.896Z"
+    "fetchedAt": "2026-12-22T11:54:25.239Z"
   },
   "pfaulabs/voice-bridge": {
     "name": "voice-bridge",
@@ -226,6 +258,6 @@
       "spigot",
       "voice-chat"
     ],
-    "fetchedAt": "2026-12-22T11:08:09.944Z"
+    "fetchedAt": "2026-12-22T11:54:25.292Z"
   }
 }
