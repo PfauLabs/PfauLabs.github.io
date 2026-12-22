@@ -1,0 +1,17 @@
+# Profile: /team/spyme. Field reference: docs/CONTENT.md
+name: Anton Krayushkin (SPY_me)
+role: Backend developer
+focus: Applied AI in development, game servers, e-commerce automation, TON fintech systems
+bio: >
+  Building game servers since 2017. Commercial experience in systems for sellers on Russian
+  marketplaces: supplier price aggregation, pricing, stock and price sync. At Pfau Labs I apply AI
+  to analyse how effectively game server staff works. I also work on PfauProtect, a system that
+  tracks changes in the game world.
+github: SPYmesu
+links:
+  - { label: Website, url: https://spyme.su }
+  - { label: Telegram, url: https://t.me/SPY_mesu }
+  - { label: Boosty, url: https://boosty.to/spy_me/ }
+repos:
+  - PfauLabs/PfauProtect
+  - SPYmesu/madieasy

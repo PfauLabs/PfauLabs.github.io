@@ -1,0 +1,12 @@
+# Profile: /team/noumenxn. Field reference: docs/CONTENT.md
+name: Vladimir Mazalov
+role: Creative+ developer
+focus: Rust, Kotlin, Bevy, language tooling
+bio: >
+  I build Creative+, a platform for programming Minecraft worlds with a visual node graph.
+  I work on the editor, the compiler and the in-game VM.
+github: noumenxn
+links:
+  - { label: Telegram, url: https://t.me/noumenxn }
+repos:
+  - noumenxn/JMCC-helper
