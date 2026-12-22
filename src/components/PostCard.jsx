@@ -42,20 +42,3 @@ export default function PostCard({ post }) {
   );
 }
 
-// Catalog row: denser than a card, reads like an index of articles
-export const PostRow = ({ post }) => (
-  <article className="post-row">
-    <div className="post-row-date text-secondary small">{fmtDate(post.date)}</div>
-    <div>
-      <h2 className="h5 fw-bold mb-1">
-        <Link className="stretched-link-title" to={`/blog/${post.slug}`}>{post.title}</Link>
-      </h2>
-      <p className="text-secondary mb-2">{post.description}</p>
-      <div className="d-flex flex-wrap gap-2 align-items-center small text-secondary">
-        <span><Authors ids={post.authors} /> · {post.readingTime} min read</span>
-        {post.draft && <span className="badge text-bg-warning">Draft</span>}
-        {post.tags.map((t) => <TagPill key={t} name={t} />)}
-      </div>
-    </div>
-  </article>
-);

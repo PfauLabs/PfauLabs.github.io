@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router-dom";
 import Avatar from "../components/Avatar.jsx";
 import { useMeta } from "../components/Meta.jsx";
 import { mdxComponents } from "../components/Mdx.jsx";
-import PostCard, { PostMeta, PostRow, TagPill } from "../components/PostCard.jsx";
+import PostCard, { PostMeta, TagPill } from "../components/PostCard.jsx";
 import { authorsUsed, fmtDate, member, posts, tags, usage } from "../content.js";
 import NotFound from "./NotFound.jsx";
 
@@ -84,7 +84,7 @@ export function Blog() {
         </div>
       </form>
 
-      <div className="d-flex flex-wrap gap-2 mb-4" aria-label="Tags">
+      <div className="d-flex flex-wrap gap-2 mb-5" aria-label="Tags">
         {tags.map((t) => (
           <Link key={t.slug} className="tag-chip" to={`/blog/tags/${t.slug}`}>
             #{t.name}
@@ -94,7 +94,7 @@ export function Blog() {
       </div>
 
       {shown.length ? (
-        <div className="post-list">{shown.map((p) => <PostRow key={p.slug} post={p} />)}</div>
+        <Grid items={shown} />
       ) : (
         <p className="text-secondary">Nothing found.</p>
       )}

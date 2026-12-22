@@ -279,21 +279,6 @@ h2,
 }
 
 // ---------- Catalog ----------
-.post-row {
-  display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: 1.5rem;
-  padding: 1.75rem 0;
-  border-top: 1px solid rgb(var(--fg-rgb) / 0.08);
-  @include media-breakpoint-down(md) {
-    grid-template-columns: 1fr;
-    gap: 0.25rem;
-  }
-}
-.post-row-date {
-  padding-top: 0.2rem;
-  font-variant-numeric: tabular-nums;
-}
 .author-link {
   position: relative;
   z-index: 2;
