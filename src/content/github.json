@@ -10,7 +10,7 @@
     "forks": 0,
     "pushedAt": "2026-07-12T21:10:13Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T12:05:59.782Z"
+    "fetchedAt": "2026-12-22T17:57:55.615Z"
   },
   "deadlysunset/pingup": {
     "name": "pingup",
@@ -23,7 +23,7 @@
     "forks": 0,
     "pushedAt": "2026-04-25T11:38:30Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T12:05:59.772Z"
+    "fetchedAt": "2026-12-22T17:57:55.301Z"
   },
   "deadlysunset/sudoku.koplugin": {
     "name": "sudoku.koplugin",
@@ -42,7 +42,7 @@
       "koreader-plugin",
       "sudoku"
     ],
-    "fetchedAt": "2026-12-22T12:05:59.782Z"
+    "fetchedAt": "2026-12-22T17:57:55.311Z"
   },
   "deadlysunset/zengarden.koplugin": {
     "name": "zengarden.koplugin",
@@ -55,7 +55,25 @@
     "forks": 0,
     "pushedAt": "2026-12-16T13:04:18Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T12:05:59.778Z"
+    "fetchedAt": "2026-12-22T17:57:55.640Z"
+  },
+  "noumenxn/jmcc-helper": {
+    "name": "JMCC-helper",
+    "fullName": "noumenxn/JMCC-helper",
+    "description": "Language support and build tools for JustMC Compilator",
+    "homepage": "https://marketplace.visualstudio.com/items?itemName=lemonhead2000.jmcc-helper",
+    "url": "https://github.com/noumenxn/JMCC-helper",
+    "language": "Python",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-01-13T20:57:50Z",
+    "topics": [
+      "lsp-server",
+      "visualstudiocode",
+      "vscode-extension",
+      "vscode-language"
+    ],
+    "fetchedAt": "2026-12-22T17:57:55.293Z"
   },
   "pfaulabs/bluemap-folia-regions": {
     "name": "bluemap-folia-regions",
@@ -68,7 +86,7 @@
     "forks": 11,
     "pushedAt": "2026-02-09T00:54:10Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T12:05:59.872Z"
+    "fetchedAt": "2026-12-22T17:57:55.332Z"
   },
   "pfaulabs/deslop-jvm-core": {
     "name": "deslop-jvm-core",
@@ -87,7 +105,7 @@
       "kotlin",
       "linter"
     ],
-    "fetchedAt": "2026-12-22T12:05:59.759Z"
+    "fetchedAt": "2026-12-22T17:57:55.287Z"
   },
   "pfaulabs/jakiri": {
     "name": "jakiri",
@@ -111,7 +129,7 @@
       "semantic-analysis",
       "static-analysis"
     ],
-    "fetchedAt": "2026-12-22T12:05:59.749Z"
+    "fetchedAt": "2026-12-22T17:57:56.326Z"
   },
   "pfaulabs/korsai": {
     "name": "korsai",
@@ -120,9 +138,9 @@
     "homepage": "",
     "url": "https://github.com/PfauLabs/korsai",
     "language": "Rust",
-    "stars": 9,
+    "stars": 10,
     "forks": 0,
-    "pushedAt": "2026-12-22T11:22:22Z",
+    "pushedAt": "2026-12-22T17:56:21Z",
     "topics": [
       "ai-slop",
       "code-quality",
@@ -134,7 +152,7 @@
       "semantic-analysis",
       "static-analysis"
     ],
-    "fetchedAt": "2026-12-22T12:05:59.754Z"
+    "fetchedAt": "2026-12-22T17:57:56.289Z"
   },
   "pfaulabs/kotachi": {
     "name": "kotachi",
@@ -159,7 +177,7 @@
       "semantic-analysis",
       "static-analysis"
     ],
-    "fetchedAt": "2026-12-22T12:05:59.768Z"
+    "fetchedAt": "2026-12-22T17:57:56.273Z"
   },
   "pfaulabs/linters-agent-plugins": {
     "name": "linters-agent-plugins",
@@ -179,7 +197,7 @@
       "deslop",
       "linter"
     ],
-    "fetchedAt": "2026-12-22T12:05:59.768Z"
+    "fetchedAt": "2026-12-22T17:57:55.287Z"
   },
   "pfaulabs/mcrs": {
     "name": "mcrs",
@@ -190,7 +208,7 @@
     "language": "Rust",
     "stars": 82,
     "forks": 20,
-    "pushedAt": "2026-12-22T12:01:42Z",
+    "pushedAt": "2026-12-22T16:51:24Z",
     "topics": [
       "bevy",
       "bevy-engine",
@@ -210,7 +228,7 @@
       "wgpu",
       "worldgen"
     ],
-    "fetchedAt": "2026-12-22T12:05:59.745Z"
+    "fetchedAt": "2026-12-22T17:57:55.265Z"
   },
   "pfaulabs/pfaumc-voice-server": {
     "name": "pfaumc-voice-server",
@@ -223,7 +241,7 @@
     "forks": 0,
     "pushedAt": "2026-07-13T03:57:42Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T12:05:59.773Z"
+    "fetchedAt": "2026-12-22T17:57:55.385Z"
   },
   "pfaulabs/pfauprotect": {
     "name": "PfauProtect",
@@ -234,9 +252,9 @@
     "language": "Kotlin",
     "stars": 4,
     "forks": 0,
-    "pushedAt": "2026-12-22T09:48:50Z",
+    "pushedAt": "2026-12-22T17:46:16Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T12:05:59.744Z"
+    "fetchedAt": "2026-12-22T17:57:55.296Z"
   },
   "pfaulabs/tsuka": {
     "name": "tsuka",
@@ -261,7 +279,7 @@
       "tsrs",
       "typescript"
     ],
-    "fetchedAt": "2026-12-22T12:05:59.818Z"
+    "fetchedAt": "2026-12-22T17:57:55.269Z"
   },
   "pfaulabs/voice-bridge": {
     "name": "voice-bridge",
@@ -284,6 +302,19 @@
       "spigot",
       "voice-chat"
     ],
-    "fetchedAt": "2026-12-22T12:05:59.805Z"
+    "fetchedAt": "2026-12-22T17:57:55.464Z"
+  },
+  "spymesu/madieasy": {
+    "name": "madieasy",
+    "fullName": "SPYmesu/madieasy",
+    "description": "Расписание МАДИ и маршруты по корпусам: Android, iOS, сайт и Telegram mini-app",
+    "homepage": "",
+    "url": "https://github.com/SPYmesu/madieasy",
+    "language": "Kotlin",
+    "stars": 0,
+    "forks": 0,
+    "pushedAt": "2026-12-19T20:30:39Z",
+    "topics": [],
+    "fetchedAt": "2026-12-22T17:57:55.704Z"
   }
 }
