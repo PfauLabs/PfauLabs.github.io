@@ -1,0 +1,15 @@
+# Profile: /team/areg-iazychian. Field reference: docs/CONTENT.md
+name: Areg Iazychian
+role: Static analysis developer
+focus: JVM, Rust, linters
+bio: ""
+github: salatmaster
+avatar: /avatars/areg-iazychian.jpg
+links:
+  - { label: LinkedIn, url: https://www.linkedin.com/in/areg-yazychyan/ }
+repos:
+  - salatmaster/nahuya
+  - PfauLabs/korsai
+  - PfauLabs/jakiri
+  - PfauLabs/kotachi
+  - PfauLabs/tsuka
