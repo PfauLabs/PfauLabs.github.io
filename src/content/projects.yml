@@ -4,20 +4,34 @@
 - repo: PfauLabs/mcrs
   name: mc.rs
   url: https://mc.rs/
-  members: [andrey-pfau]
+  members: [andrey-pfau, spyme, victoria-andreevskaya]
 - repo: PfauLabs/PfauProtect
   description: Append-only journal of world changes, item provenance and restore for Minecraft servers.
-  members: [andrey-pfau]
+  members: [spyme, andrey-pfau]
 - name: PfauMC
   url: https://pfaumc.io/
   description: The Minecraft server and community Pfau Labs grew out of.
-  members: [andrey-pfau, victoria-andreevskaya]
+  members: [andrey-pfau, spyme, victoria-andreevskaya, noumenxn]
 - repo: PfauLabs/tsuka
+  members: [areg-iazychian, andrey-pfau]
 - repo: PfauLabs/korsai
+  members: [areg-iazychian, andrey-pfau]
 - repo: PfauLabs/kotachi
+  members: [areg-iazychian]
 - repo: PfauLabs/jakiri
+  members: [areg-iazychian]
 - repo: PfauLabs/linters-agent-plugins
+  members: [areg-iazychian]
 - repo: PfauLabs/deslop-jvm-core
+  members: [areg-iazychian]
 - repo: PfauLabs/voice-bridge
+  members: [andrey-pfau]
 - repo: PfauLabs/pfaumc-voice-server
+  members: [andrey-pfau]
 - repo: PfauLabs/bluemap-folia-regions
+  members: [andrey-pfau]
+- repo: PfauLabs/PfauLabs.github.io
+  name: pfaulabs.io
+  url: https://pfaulabs.io/
+  description: "This website: blog, team profiles and the project catalog."
+  members: [victoria-andreevskaya, andrey-pfau]
