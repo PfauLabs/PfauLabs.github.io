@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, HashRouter, Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
+import { LangProvider } from "./i18n.jsx";
 import About from "./pages/About.jsx";
 import { Blog, Post, Tag } from "./pages/Blog.jsx";
 import Home from "./pages/Home.jsx";
@@ -21,6 +22,7 @@ const Router = location.protocol === "file:" ? HashRouter : BrowserRouter;
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <LangProvider>
     <Router>
       <Routes>
         <Route element={<Layout />}>
@@ -36,5 +38,6 @@ createRoot(document.getElementById("root")).render(
         </Route>
       </Routes>
     </Router>
+    </LangProvider>
   </StrictMode>,
 );

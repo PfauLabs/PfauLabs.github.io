@@ -4,7 +4,8 @@ import Avatar from "../components/Avatar.jsx";
 import { useMeta } from "../components/Meta.jsx";
 import { mdxComponents } from "../components/Mdx.jsx";
 import PostCard, { PostMeta, TagPill } from "../components/PostCard.jsx";
-import { authorsUsed, fmtDate, member, posts, tags, usage } from "../content.js";
+import { authorsUsed, member, posts, tags, usage } from "../content.js";
+import { useT } from "../i18n.jsx";
 import NotFound from "./NotFound.jsx";
 
 const Grid = ({ items }) => (
@@ -18,7 +19,8 @@ const Grid = ({ items }) => (
 );
 
 export function Blog() {
-  useMeta("Blog", "Technical articles, research and experiments from the Pfau Labs engineering team.");
+  const { t } = useT();
+  useMeta(t("Blog"), t("Technical articles, research and experiments from the Pfau Labs engineering team."));
   const [params, setParams] = useSearchParams();
   const q = (params.get("q") ?? "").toLowerCase();
   const tag = params.get("tag") ?? "";
@@ -41,8 +43,8 @@ export function Blog() {
 
   return (
     <div className="container page">
-      <h1 className="display-4 fw-bold">Blog</h1>
-      <p className="lead text-secondary">Notes from the lab: engine, tools, worlds.</p>
+      <h1 className="display-4 fw-bold">{t("Blog")}</h1>
+      <p className="lead text-secondary">{t("Notes from the lab: engine, tools, worlds.")}</p>
 
       <form
         className="row g-2 my-4"
@@ -60,31 +62,31 @@ export function Blog() {
             name="q"
             key={q}
             defaultValue={q}
-            placeholder="Search titles, descriptions and text"
-            aria-label="Search posts"
+            placeholder={t("Search titles, descriptions and text")}
+            aria-label={t("Search posts")}
           />
         </div>
         <div className="col-4 col-lg-2">
-          <select className="form-select search" value={tag} onChange={(e) => set("tag", e.target.value)} aria-label="Tag">
-            <option value="">All tags</option>
+          <select className="form-select search" value={tag} onChange={(e) => set("tag", e.target.value)} aria-label={t("Tag")}>
+            <option value="">{t("All tags")}</option>
             {tags.map((t) => <option key={t.name} value={t.name}>#{t.name}</option>)}
           </select>
         </div>
         <div className="col-4 col-lg-2">
-          <select className="form-select search" value={author} onChange={(e) => set("author", e.target.value)} aria-label="Author">
-            <option value="">All authors</option>
+          <select className="form-select search" value={author} onChange={(e) => set("author", e.target.value)} aria-label={t("Author")}>
+            <option value="">{t("All authors")}</option>
             {authorsUsed.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
           </select>
         </div>
         <div className="col-4 col-lg-2">
-          <select className="form-select search" value={oldest ? "oldest" : ""} onChange={(e) => set("sort", e.target.value)} aria-label="Sort">
-            <option value="">Newest first</option>
-            <option value="oldest">Oldest first</option>
+          <select className="form-select search" value={oldest ? "oldest" : ""} onChange={(e) => set("sort", e.target.value)} aria-label={t("Sort")}>
+            <option value="">{t("Newest first")}</option>
+            <option value="oldest">{t("Oldest first")}</option>
           </select>
         </div>
       </form>
 
-      <div className="d-flex flex-wrap gap-2 mb-5" aria-label="Tags">
+      <div className="d-flex flex-wrap gap-2 mb-5" aria-label={t("Tags")}>
         {tags.map((t) => (
           <Link key={t.slug} className="tag-chip" to={`/blog/tags/${t.slug}`}>
             #{t.name}
@@ -96,7 +98,7 @@ export function Blog() {
       {shown.length ? (
         <Grid items={shown} />
       ) : (
-        <p className="text-secondary">Nothing found.</p>
+        <p className="text-secondary">{t("Nothing found.")}</p>
       )}
     </div>
   );
@@ -105,6 +107,7 @@ export function Blog() {
 export function Post() {
   const post = posts.find((p) => p.slug === useParams().slug);
   useMeta(post?.title, post?.description);
+  const { t, date } = useT();
   const [Content, setContent] = useState(null);
   const [toc, setToc] = useState([]);
   const body = useRef(null);
@@ -136,19 +139,19 @@ export function Post() {
     <div className="container page">
       <div className="post-layout">
         <article className="post">
-          <Link to="/blog" className="link-arrow">← Blog</Link>
+          <Link to="/blog" className="link-arrow">← {t("Blog")}</Link>
           <h1 className="display-5 fw-bold mt-3">{post.title}</h1>
           <p className="lead text-secondary">{post.description}</p>
           <p className="text-secondary small">
             <PostMeta post={post} />
-            {post.updated && <> · Updated {fmtDate(post.updated)}</>}
+            {post.updated && <> · {t("Updated {date}", { date: date(post.updated) })}</>}
           </p>
           <div className="d-flex flex-wrap gap-2 mb-5">
             {post.tags.map((t) => <TagPill key={t} name={t} />)}
           </div>
           {post.cover && <img className="post-hero" src={post.cover} alt="" />}
           <div className="prose" ref={body}>
-            {Content ? <Content components={mdxComponents} /> : <p className="text-secondary">Loading…</p>}
+            {Content ? <Content components={mdxComponents} /> : <p className="text-secondary">{t("Loading…")}</p>}
           </div>
           <div className="post-authors mt-5 pt-4">
             {post.authors.map(member).filter(Boolean).map((m) => (
@@ -163,8 +166,8 @@ export function Post() {
           </div>
         </article>
         {toc.length > 1 && (
-          <nav className="toc" aria-label="Contents">
-            <p className="footer-h">On this page</p>
+          <nav className="toc" aria-label={t("Contents")}>
+            <p className="footer-h">{t("On this page")}</p>
             {toc.map((h) => (
               <a key={h.id} href={`#${h.id}`} className={`toc-${h.level}`} onClick={(e) => {
                 // Router owns the URL; just scroll
@@ -184,22 +187,23 @@ export function Post() {
 
 export function Tag() {
   const tag = tags.find((t) => t.slug === useParams().tag);
-  useMeta(tag && `#${tag.name}`, tag && `Pfau Labs articles about ${tag.name}.`);
+  const { t } = useT();
+  useMeta(tag && `#${tag.name}`, tag && t("Pfau Labs articles about {tag}.", { tag: tag.name }));
   if (!tag) return <NotFound />;
   const { tagged, mentioned } = usage(tag.name);
   return (
     <div className="container page">
-      <Link to="/blog" className="link-arrow">← Blog</Link>
+      <Link to="/blog" className="link-arrow">← {t("Blog")}</Link>
       <h1 className="display-4 fw-bold mt-3"><span className="text-grad">#</span>{tag.name}</h1>
 
-      <h2 className="h5 text-secondary mt-5 mb-3">Tagged · {tagged.length}</h2>
+      <h2 className="h5 text-secondary mt-5 mb-3">{t("Tagged · {n}", { n: tagged.length })}</h2>
       <Grid items={tagged} />
 
       {mentioned.length > 0 && (
         <>
-          <h2 className="h5 text-secondary mt-5 mb-1">Also mentioned in · {mentioned.length}</h2>
+          <h2 className="h5 text-secondary mt-5 mb-1">{t("Also mentioned in · {n}", { n: mentioned.length })}</h2>
           <p className="small text-secondary mb-3">
-            These posts name “{tag.name}” but don't have the tag. Add it to their front matter if it fits.
+            {t("These posts name “{tag}” but don't have the tag. Add it to their front matter if it fits.", { tag: tag.name })}
           </p>
           <Grid items={mentioned} />
         </>

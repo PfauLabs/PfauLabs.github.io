@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
-import { fmtDate, member, slugify } from "../content.js";
+import { member, slugify } from "../content.js";
+import { useT } from "../i18n.jsx";
 
 export const TagPill = ({ name }) => (
   <Link className="tag-pill" to={`/blog/tags/${slugify(name)}`}>#{name}</Link>
@@ -13,12 +14,15 @@ export const Authors = ({ ids }) =>
     </span>
   ));
 
-export const PostMeta = ({ post }) => (
-  <>
-    {fmtDate(post.date)} · <Authors ids={post.authors} /> · {post.readingTime} min read
-    {post.draft && <span className="badge text-bg-warning ms-2">Draft</span>}
-  </>
-);
+export function PostMeta({ post }) {
+  const { t, date } = useT();
+  return (
+    <>
+      {date(post.date)} · <Authors ids={post.authors} /> · {t("{n} min read", { n: post.readingTime })}
+      {post.draft && <span className="badge text-bg-warning ms-2">{t("Draft")}</span>}
+    </>
+  );
+}
 
 export default function PostCard({ post }) {
   return (

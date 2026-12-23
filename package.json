@@ -6,7 +6,7 @@
     "dev": "vite",
     "build": "vite build && node scripts/postbuild.js",
     "preview": "vite preview",
-    "check": "node -e \"import('./scripts/content.js').then(c=>{const t=c.loadTeam();c.loadPosts(t,{drafts:true});c.loadProjects(t);console.log('content: ok')})\"",
+    "check": "node -e \"import('./scripts/content.js').then(c=>{const t=c.loadTeam();c.loadPosts(t,{drafts:true});c.loadProjects(t);console.log('content: ok')})\" && node scripts/i18n-check.js",
     "github": "node scripts/github.js",
     "build:html": "vite build --mode single && node scripts/inline.js"
   },

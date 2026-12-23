@@ -1,4 +1,5 @@
 import { useRef, useState } from "react";
+import { useT } from "../i18n.jsx";
 
 // Shared components every article gets without importing: <Callout>, plus code blocks with a copy button.
 // Article-specific components live next to the article and are imported in its index.mdx.
@@ -6,6 +7,7 @@ import { useRef, useState } from "react";
 function Pre(props) {
   const ref = useRef(null);
   const [copied, setCopied] = useState(false);
+  const { t } = useT();
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(ref.current.textContent);
@@ -15,7 +17,7 @@ function Pre(props) {
   };
   return (
     <div className="code-block">
-      <button type="button" className="code-copy" onClick={copy}>{copied ? "Copied" : "Copy"}</button>
+      <button type="button" className="code-copy" onClick={copy}>{t(copied ? "Copied" : "Copy")}</button>
       <pre ref={ref} {...props} />
     </div>
   );
