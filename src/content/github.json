@@ -10,7 +10,7 @@
     "forks": 0,
     "pushedAt": "2026-07-12T21:10:13Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T17:57:55.615Z"
+    "fetchedAt": "2026-12-23T10:46:32.719Z"
   },
   "deadlysunset/pingup": {
     "name": "pingup",
@@ -23,7 +23,7 @@
     "forks": 0,
     "pushedAt": "2026-04-25T11:38:30Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T17:57:55.301Z"
+    "fetchedAt": "2026-12-23T10:46:32.689Z"
   },
   "deadlysunset/sudoku.koplugin": {
     "name": "sudoku.koplugin",
@@ -42,7 +42,7 @@
       "koreader-plugin",
       "sudoku"
     ],
-    "fetchedAt": "2026-12-22T17:57:55.311Z"
+    "fetchedAt": "2026-12-23T10:46:32.687Z"
   },
   "deadlysunset/zengarden.koplugin": {
     "name": "zengarden.koplugin",
@@ -55,7 +55,7 @@
     "forks": 0,
     "pushedAt": "2026-12-16T13:04:18Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T17:57:55.640Z"
+    "fetchedAt": "2026-12-23T10:46:32.675Z"
   },
   "noumenxn/jmcc-helper": {
     "name": "JMCC-helper",
@@ -73,7 +73,7 @@
       "vscode-extension",
       "vscode-language"
     ],
-    "fetchedAt": "2026-12-22T17:57:55.293Z"
+    "fetchedAt": "2026-12-23T10:46:32.685Z"
   },
   "pfaulabs/bluemap-folia-regions": {
     "name": "bluemap-folia-regions",
@@ -86,7 +86,7 @@
     "forks": 11,
     "pushedAt": "2026-02-09T00:54:10Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T17:57:55.332Z"
+    "fetchedAt": "2026-12-23T10:46:32.829Z"
   },
   "pfaulabs/deslop-jvm-core": {
     "name": "deslop-jvm-core",
@@ -97,7 +97,7 @@
     "language": "Java",
     "stars": 1,
     "forks": 0,
-    "pushedAt": "2026-12-21T17:36:29Z",
+    "pushedAt": "2026-12-23T00:37:17Z",
     "topics": [
       "deslop",
       "java",
@@ -105,7 +105,7 @@
       "kotlin",
       "linter"
     ],
-    "fetchedAt": "2026-12-22T17:57:55.287Z"
+    "fetchedAt": "2026-12-23T10:46:32.753Z"
   },
   "pfaulabs/jakiri": {
     "name": "jakiri",
@@ -116,7 +116,7 @@
     "language": "Java",
     "stars": 5,
     "forks": 0,
-    "pushedAt": "2026-12-21T17:54:31Z",
+    "pushedAt": "2026-12-22T21:38:38Z",
     "topics": [
       "ai-slop",
       "code-quality",
@@ -129,7 +129,7 @@
       "semantic-analysis",
       "static-analysis"
     ],
-    "fetchedAt": "2026-12-22T17:57:56.326Z"
+    "fetchedAt": "2026-12-23T10:46:32.770Z"
   },
   "pfaulabs/korsai": {
     "name": "korsai",
@@ -138,9 +138,9 @@
     "homepage": "",
     "url": "https://github.com/PfauLabs/korsai",
     "language": "Rust",
-    "stars": 10,
+    "stars": 11,
     "forks": 0,
-    "pushedAt": "2026-12-22T17:56:21Z",
+    "pushedAt": "2026-12-22T21:02:59Z",
     "topics": [
       "ai-slop",
       "code-quality",
@@ -152,7 +152,7 @@
       "semantic-analysis",
       "static-analysis"
     ],
-    "fetchedAt": "2026-12-22T17:57:56.289Z"
+    "fetchedAt": "2026-12-23T10:46:32.786Z"
   },
   "pfaulabs/kotachi": {
     "name": "kotachi",
@@ -177,7 +177,7 @@
       "semantic-analysis",
       "static-analysis"
     ],
-    "fetchedAt": "2026-12-22T17:57:56.273Z"
+    "fetchedAt": "2026-12-23T10:46:32.798Z"
   },
   "pfaulabs/linters-agent-plugins": {
     "name": "linters-agent-plugins",
@@ -197,7 +197,7 @@
       "deslop",
       "linter"
     ],
-    "fetchedAt": "2026-12-22T17:57:55.287Z"
+    "fetchedAt": "2026-12-23T10:46:32.845Z"
   },
   "pfaulabs/mcrs": {
     "name": "mcrs",
@@ -207,8 +207,8 @@
     "url": "https://github.com/PfauLabs/mcrs",
     "language": "Rust",
     "stars": 82,
-    "forks": 20,
-    "pushedAt": "2026-12-22T16:51:24Z",
+    "forks": 21,
+    "pushedAt": "2026-12-23T10:41:31Z",
     "topics": [
       "bevy",
       "bevy-engine",
@@ -228,7 +228,7 @@
       "wgpu",
       "worldgen"
     ],
-    "fetchedAt": "2026-12-22T17:57:55.265Z"
+    "fetchedAt": "2026-12-23T10:46:32.747Z"
   },
   "pfaulabs/pfaumc-voice-server": {
     "name": "pfaumc-voice-server",
@@ -241,7 +241,7 @@
     "forks": 0,
     "pushedAt": "2026-07-13T03:57:42Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T17:57:55.385Z"
+    "fetchedAt": "2026-12-23T10:46:32.779Z"
   },
   "pfaulabs/pfauprotect": {
     "name": "PfauProtect",
@@ -252,9 +252,9 @@
     "language": "Kotlin",
     "stars": 4,
     "forks": 0,
-    "pushedAt": "2026-12-22T17:46:16Z",
+    "pushedAt": "2026-12-23T10:29:14Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T17:57:55.296Z"
+    "fetchedAt": "2026-12-23T10:46:32.786Z"
   },
   "pfaulabs/tsuka": {
     "name": "tsuka",
@@ -279,7 +279,7 @@
       "tsrs",
       "typescript"
     ],
-    "fetchedAt": "2026-12-22T17:57:55.269Z"
+    "fetchedAt": "2026-12-23T10:46:32.751Z"
   },
   "pfaulabs/voice-bridge": {
     "name": "voice-bridge",
@@ -302,7 +302,20 @@
       "spigot",
       "voice-chat"
     ],
-    "fetchedAt": "2026-12-22T17:57:55.464Z"
+    "fetchedAt": "2026-12-23T10:46:32.836Z"
+  },
+  "salatmaster/nahuya": {
+    "name": "nahuya",
+    "fullName": "salatmaster/nahuya",
+    "description": "Over-engineering review for Claude Code: a reviewer that proves what it calls unused, a pre-push review-and-fix loop, and a tiny disclosure layer.",
+    "homepage": "",
+    "url": "https://github.com/salatmaster/nahuya",
+    "language": "Shell",
+    "stars": 9,
+    "forks": 1,
+    "pushedAt": "2026-12-08T17:23:51Z",
+    "topics": [],
+    "fetchedAt": "2026-12-23T10:46:32.687Z"
   },
   "spymesu/madieasy": {
     "name": "madieasy",
@@ -313,8 +326,8 @@
     "language": "Kotlin",
     "stars": 0,
     "forks": 0,
-    "pushedAt": "2026-12-19T20:30:39Z",
+    "pushedAt": "2026-12-23T10:02:15Z",
     "topics": [],
-    "fetchedAt": "2026-12-22T17:57:55.704Z"
+    "fetchedAt": "2026-12-23T10:46:32.685Z"
   }
 }
