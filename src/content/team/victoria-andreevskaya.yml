@@ -1,13 +1,13 @@
 # Profile: /team/victoria-andreevskaya. Field reference: docs/CONTENT.md
 name: Victoria Andreevskaya
-role: Project & Product Management
-focus: Applied AI in development, product design, UI/UX, communities
-bio: >
-  Five years in game IT projects, and since 2025 in the TON technical communities.
-  At Pfau Labs I research how AI works in real development: setting tasks, working
-  with tools and the team, and where the limits are when judging the results.
-  On PfauMC I build the backend, the server plugins and the bots.
-  I like work where you have to understand the product, organise the team and see a change through to production.
+role: Frontend Engineer & Product Manager
+focus: Prompt engineering, AI-assisted development, product design, UI/UX & community management.
+bio: |-
+  I’m a frontend engineer and product manager with five years of experience in gaming projects and involvement in the TON developer community since 2025.
+
+  At Pfau Labs, I explore prompt engineering, context engineering and AI-assisted software development, focusing on how AI agents can be integrated into real development workflows and how to evaluate their output.
+
+  I design and build web interfaces, develop backend services, server plugins and bots. My work spans the entire product lifecycle, from the initial idea and user experience to implementation and production.
 github: DeadlySunset
 avatar: /avatars/victoria-andreevskaya.jpg
 links:
