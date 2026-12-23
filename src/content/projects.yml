@@ -11,7 +11,7 @@
 - name: PfauMC
   url: https://pfaumc.io/
   description: The Minecraft server and community Pfau Labs grew out of.
-  members: [andrey-pfau]
+  members: [andrey-pfau, victoria-andreevskaya]
 - repo: PfauLabs/tsuka
 - repo: PfauLabs/korsai
 - repo: PfauLabs/kotachi

@@ -12,6 +12,9 @@ avatar: /avatars/victoria-andreevskaya.jpg
 links:
   - { label: Telegram channel, url: https://t.me/SDVG_IT }
 repos:
+  - PfauLabs/mcrs
+  - PfauLabs/PfauLabs.github.io
+  - chifir4ik/Overscreen
   - DeadlySunset/sudoku.koplugin
   - DeadlySunset/zengarden.koplugin
   - DeadlySunset/PfauMCModel
