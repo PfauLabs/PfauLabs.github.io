@@ -151,4 +151,4 @@ repos:                        # публичные репозитории для
 
 ## SEO
 
-Генерируется при `npm run build` (`scripts/postbuild.js`): отдельный HTML на каждую страницу с title, description, canonical и Open Graph, `404.html`, `sitemap.xml`, `rss.xml`. Адрес сайта задан в `SITE` в `scripts/content.js`.
+Генерируется при `npm run build` (`scripts/postbuild.js`): отдельный HTML на каждую страницу с title, description, canonical и Open Graph, `404.html`, `sitemap.xml`, `rss.xml`. Для профилей команды рисуются картинки превью ссылок 1200×630 (`dist/og/team/<id>.png`, `scripts/og.js`: аватар, имя, `role`, `focus`). Адрес сайта задан в `SITE` в `scripts/content.js`.

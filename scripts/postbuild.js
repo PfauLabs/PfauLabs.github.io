@@ -3,6 +3,7 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { loadPosts, loadProjects, loadTeam, SITE } from "./content.js";
+import { teamCard } from "./og.js";
 
 const DIST = resolve(import.meta.dirname, "../dist");
 const root = resolve(import.meta.dirname, "..");
@@ -21,6 +22,10 @@ const asset = (file) => {
 };
 const name = (id) => team.find((m) => m.id === id)?.name ?? id;
 
+// /og/team/<id>.png: generated 1200×630 preview card (a bare square avatar looks bad stretched)
+mkdirSync(join(DIST, "og/team"), { recursive: true });
+for (const m of team) writeFileSync(join(DIST, `og/team/${m.id}.png`), await teamCard(m, `${SITE.url}/team/${m.id}`));
+
 function page(path, { title, description = SITE.description, image, type = "website", extra = "", noindex = false }) {
   const full = title ? `${title} — ${SITE.name}` : SITE.title;
   const url = SITE.url + path;
@@ -33,6 +38,7 @@ function page(path, { title, description = SITE.description, image, type = "webs
     `<meta property="og:description" content="${esc(description)}" />`,
     `<meta property="og:url" content="${esc(url)}" />`,
     image && `<meta property="og:image" content="${esc(image)}" />`,
+    image?.includes("/og/") && `<meta property="og:image:width" content="1200" />\n    <meta property="og:image:height" content="630" />`,
     `<meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}" />`,
     noindex && `<meta name="robots" content="noindex" />`,
     extra,
@@ -74,7 +80,7 @@ const routes = [
     page(`/team/${m.id}`, {
       title: m.name,
       description: m.bio || `${m.name}, ${m.role} at Pfau Labs.`,
-      image: m.avatar.startsWith("http") ? m.avatar : m.avatar && SITE.url + m.avatar,
+      image: `${SITE.url}/og/team/${m.id}.png`,
       type: "profile",
     }),
   ),
