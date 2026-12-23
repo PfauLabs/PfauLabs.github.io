@@ -134,6 +134,24 @@ h2,
   letter-spacing: 0.1em;
   color: rgb(var(--fg-rgb) / 0.5);
 }
+.lang-switch {
+  display: flex;
+  gap: 0.25rem;
+  button {
+    background: none;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.15rem 0.7rem;
+    color: rgb(var(--fg-rgb) / 0.6);
+    &:hover {
+      color: var(--fg);
+    }
+    &[aria-pressed="true"] {
+      color: var(--fg);
+      border-color: rgb(var(--fg-rgb) / 0.25);
+    }
+  }
+}
 
 // ---------- Layout bits ----------
 .section {

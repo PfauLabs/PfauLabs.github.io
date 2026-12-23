@@ -2,6 +2,7 @@ import logoLight from "../assets/logo-light.svg";
 import logo from "../assets/logo.svg";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { LANGS, useT } from "../i18n.jsx";
 
 const nav = [
   ["/", "Home"],
@@ -13,6 +14,7 @@ const nav = [
 
 export default function Layout() {
   const { pathname } = useLocation();
+  const { t, lang, setLang } = useT();
   const [theme, setTheme] = useState(document.documentElement.dataset.bsTheme);
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
@@ -41,7 +43,7 @@ export default function Layout() {
             data-bs-target="#mainNav"
             aria-controls="mainNav"
             aria-expanded="false"
-            aria-label="Toggle navigation"
+            aria-label={t("Toggle navigation")}
           >
             <span className="navbar-toggler-icon" />
           </button>
@@ -50,7 +52,7 @@ export default function Layout() {
               {nav.map(([to, label]) => (
                 <li className="nav-item" key={to}>
                   <NavLink className="nav-link" to={to} end={to === "/"}>
-                    {label}
+                    {t(label)}
                   </NavLink>
                 </li>
               ))}
@@ -59,8 +61,8 @@ export default function Layout() {
               type="button"
               className="theme-toggle ms-md-4 mt-2 mt-md-0"
               onClick={toggleTheme}
-              aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} theme`}
-              title="Toggle theme"
+              aria-label={t(theme === "dark" ? "Switch to light theme" : "Switch to dark theme")}
+              title={t("Toggle theme")}
             >
               {theme === "dark" ? "☀" : "☾"}
             </button>
@@ -87,28 +89,28 @@ export default function Layout() {
               <img src={logo} alt="Pfau Labs" height="32" className="logo-dark mb-3" />
               <img src={logoLight} alt="Pfau Labs" height="32" className="logo-light mb-3" />
               <p className="text-secondary mb-0">
-                Independent engineering. Open foundations. Creative freedom.
+                {t("Independent engineering. Open foundations. Creative freedom.")}
               </p>
             </div>
             <div className="col-6 col-md-2 offset-md-1">
-              <h6 className="footer-h">Lab</h6>
+              <h6 className="footer-h">{t("Lab")}</h6>
               <ul className="list-unstyled">
-                <li><Link to="/blog">Blog</Link></li>
-                <li><Link to="/projects">Projects</Link></li>
-                <li><Link to="/team">Team</Link></li>
-                <li><Link to="/about">About</Link></li>
+                <li><Link to="/blog">{t("Blog")}</Link></li>
+                <li><Link to="/projects">{t("Projects")}</Link></li>
+                <li><Link to="/team">{t("Team")}</Link></li>
+                <li><Link to="/about">{t("About")}</Link></li>
                 <li><a href="/rss.xml">RSS</a></li>
               </ul>
             </div>
             <div className="col-6 col-md-2">
-              <h6 className="footer-h">Projects</h6>
+              <h6 className="footer-h">{t("Projects")}</h6>
               <ul className="list-unstyled">
                 <li><a href="https://mc.rs/">mc.rs</a></li>
                 <li><a href="https://pfaumc.io/">PfauMC</a></li>
               </ul>
             </div>
             <div className="col-6 col-md-2">
-              <h6 className="footer-h">Code</h6>
+              <h6 className="footer-h">{t("Code")}</h6>
               <ul className="list-unstyled">
                 <li><a href="https://github.com/PfauLabs">Pfau Labs</a></li>
                 <li><a href="https://github.com/PfauMC">PfauMC</a></li>
@@ -116,7 +118,16 @@ export default function Layout() {
             </div>
           </div>
           <hr className="my-4" />
-          <p className="small text-secondary mb-0">© {new Date().getFullYear()} Pfau Labs</p>
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <p className="small text-secondary mb-0">© {new Date().getFullYear()} Pfau Labs</p>
+            <div className="lang-switch small" role="group" aria-label={t("Language")}>
+              {Object.entries(LANGS).map(([code, name]) => (
+                <button key={code} type="button" lang={code} aria-pressed={lang === code} onClick={() => setLang(code)}>
+                  {name}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
       </footer>
     </>

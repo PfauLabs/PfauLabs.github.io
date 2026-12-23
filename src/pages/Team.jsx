@@ -5,6 +5,7 @@ import PostCard from "../components/PostCard.jsx";
 import { ProjectGrid } from "../components/ProjectCard.jsx";
 import { member, postsBy, projectsOf, team } from "../content.js";
 import NotFound from "./NotFound.jsx";
+import { useT } from "../i18n.jsx";
 
 export const TeamGrid = () => (
   <div className="row g-4">
@@ -24,11 +25,12 @@ export const TeamGrid = () => (
 );
 
 export function Team() {
-  useMeta("Team", "The people behind Pfau Labs.");
+  const { t } = useT();
+  useMeta(t("Team"), t("The people behind Pfau Labs."));
   return (
     <div className="container page">
-      <h1 className="display-4 fw-bold">Team</h1>
-      <p className="lead text-secondary mb-5">Who works on what.</p>
+      <h1 className="display-4 fw-bold">{t("Team")}</h1>
+      <p className="lead text-secondary mb-5">{t("Who works on what.")}</p>
       <TeamGrid />
     </div>
   );
@@ -36,14 +38,15 @@ export function Team() {
 
 export function Member() {
   const m = member(useParams().id);
-  useMeta(m?.name, m && (m.bio || `${m.name}, ${m.role} at Pfau Labs.`));
+  const { t } = useT();
+  useMeta(m?.name, m && (m.bio || t("{name}, {role} at Pfau Labs.", { name: m.name, role: m.role })));
   if (!m) return <NotFound />;
   const posts = postsBy(m.id);
   const projects = projectsOf(m.id);
   const links = [...(m.github ? [{ label: "GitHub", url: `https://github.com/${m.github}` }] : []), ...m.links];
   return (
     <div className="container page">
-      <Link to="/team" className="link-arrow">← Team</Link>
+      <Link to="/team" className="link-arrow">← {t("Team")}</Link>
       <div className="d-flex flex-column flex-md-row gap-4 align-items-md-center mt-4">
         <Avatar m={m} size={120} />
         <div>
@@ -61,7 +64,7 @@ export function Member() {
 
       {posts.length > 0 && (
         <section className="mt-5">
-          <h2 className="h4 fw-bold mb-4">Articles</h2>
+          <h2 className="h4 fw-bold mb-4">{t("Articles")}</h2>
           <div className="row g-4">
             {posts.map((p) => (
               <div className="col-md-6 col-lg-4" key={p.slug}><PostCard post={p} /></div>
@@ -71,7 +74,7 @@ export function Member() {
       )}
       {projects.length > 0 && (
         <section className="mt-5">
-          <h2 className="h4 fw-bold mb-4">Projects</h2>
+          <h2 className="h4 fw-bold mb-4">{t("Projects")}</h2>
           <ProjectGrid items={projects} />
         </section>
       )}
