@@ -2,13 +2,18 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const read = (p) => readFileSync(`dist${p}`, "utf8");
+// Local avatars (public/avatars/) become data: URIs, otherwise they break when opened from disk
+const MIME = { jpg: "jpeg", jpeg: "jpeg", png: "png", webp: "webp", gif: "gif", svg: "svg+xml" };
+const avatars = (js) =>
+  js.replace(/(["'`])\/avatars\/([^"'`]+?\.(\w+))\1/g, (_, q, file, ext) =>
+    `${q}data:image/${MIME[ext.toLowerCase()]};base64,${readFileSync(`dist/avatars/${file}`).toString("base64")}${q}`);
 const html = read("/index.html")
   .replace(/<script type="module" crossorigin src="([^"]+)"><\/script>/g, (_, src) =>
-    `<script type="module">${read(src).replaceAll("</script", "<\\/script")}</script>`)
+    `<script type="module">${avatars(read(src)).replaceAll("</script", "<\\/script")}</script>`)
   .replace(/<link rel="icon" href="([^"]+)"/, (_, href) =>
     `<link rel="icon" href="data:image/svg+xml,${encodeURIComponent(read(href))}"`)
   .replace(/<link rel="stylesheet" crossorigin href="([^"]+)">/g, (_, href) => `<style>${read(href)}</style>`);
 
-if (/(src|href)="\/assets\//.test(html)) throw new Error("Something was left un-inlined");
+if (/(src|href)="\/assets\/|["'`]\/avatars\//.test(html)) throw new Error("Something was left un-inlined");
 writeFileSync("dist/pfau-labs.html", html);
 console.log(`dist/pfau-labs.html — ${(html.length / 1024).toFixed(0)} KB`);

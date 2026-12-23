@@ -6,12 +6,16 @@ bio: >
   Five years in game IT projects, and since 2025 in the TON technical communities.
   At Pfau Labs I research how AI works in real development: setting tasks, working
   with tools and the team, and where the limits are when judging the results.
+  On PfauMC I build the backend, the server plugins and the bots.
   I like work where you have to understand the product, organise the team and see a change through to production.
 github: DeadlySunset
 avatar: /avatars/victoria-andreevskaya.jpg
 links:
   - { label: Telegram channel, url: https://t.me/SDVG_IT }
 repos:
+  - PfauLabs/mcrs
+  - PfauLabs/PfauLabs.github.io
+  - chifir4ik/Overscreen
   - DeadlySunset/sudoku.koplugin
   - DeadlySunset/zengarden.koplugin
   - DeadlySunset/PfauMCModel
