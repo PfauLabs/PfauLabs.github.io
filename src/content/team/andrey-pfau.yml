@@ -3,7 +3,7 @@ name: Andrey Pfau
 role: Founder
 focus: mc.rs engine, infrastructure, PfauMC
 bio: ""
-# github: username          # enables avatar + "GitHub" link
+github: andreypfau
 avatar: /avatars/andrey-pfau.jpg
 links: []
 # - { label: Website, url: https://example.com }
