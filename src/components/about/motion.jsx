@@ -1,7 +1,20 @@
 // Scroll-reveal and visibility helpers for the About page. No scroll hijacking: elements only fade in.
 import { useEffect, useRef, useState } from "react";
 
-export const reducedMotion = () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+const REDUCED = "(prefers-reduced-motion: reduce)";
+
+// true while the visitor asks for reduced motion; follows changes made while the page is open
+export function useReducedMotion() {
+  const [reduced, setReduced] = useState(() => window.matchMedia?.(REDUCED).matches ?? false);
+  useEffect(() => {
+    const mq = window.matchMedia?.(REDUCED);
+    if (!mq) return;
+    const on = () => setReduced(mq.matches);
+    mq.addEventListener("change", on);
+    return () => mq.removeEventListener("change", on);
+  }, []);
+  return reduced;
+}
 
 // visible = element is in the viewport right now (for pausing animations); once = it has been seen
 export function useInView({ once = false, margin = "0px 0px -10% 0px" } = {}) {

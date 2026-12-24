@@ -1,5 +1,6 @@
 // Research & Development: three alternating rows (text | visual), each with its own visual
 import { useRef } from "react";
+import editorShot from "../../assets/creative-plus-editor.webp";
 import { Link } from "react-router-dom";
 import { project } from "../../content.js";
 import { useT } from "../../i18n.jsx";
@@ -76,18 +77,26 @@ function Chunk() {
   );
 }
 
-// 02: overlapping windows with real project images
-function Platforms() {
-  const shots = [project("PfauMC"), project("PfauLabs/PfauProtect")].filter((p) => p?.preview);
+// Worlds & Platforms: a real Creative+ editor screenshot; click opens it full size in a native <dialog>
+function EditorShot({ caption }) {
+  const { t } = useT();
+  const dialog = useRef(null);
   return (
-    <Parallax className="viz viz-windows" depth={14}>
-      {shots.map((p, i) => (
-        <figure className={`win win-${i}`} key={p.key}>
-          <div className="win-bar"><i /><i /><i /><span>{p.name}</span></div>
-          <img src={p.preview} alt="" loading="lazy" />
-        </figure>
-      ))}
-    </Parallax>
+    <figure className="viz shot">
+      <button type="button" className="shot-frame" onClick={() => dialog.current.showModal()} aria-label={caption}>
+        <img src={editorShot} alt={caption} width="1370" height="735" loading="lazy" />
+      </button>
+      <figcaption>{caption}</figcaption>
+      <dialog
+        ref={dialog}
+        className="shot-lightbox"
+        aria-label={caption}
+        onClick={(e) => e.target === e.currentTarget && dialog.current.close()} // click on the backdrop closes
+      >
+        <img src={editorShot} alt={caption} width="1370" height="735" />
+        <button type="button" className="shot-close" onClick={() => dialog.current.close()} aria-label={t("Close")}>×</button>
+      </dialog>
+    </figure>
   );
 }
 
@@ -95,7 +104,18 @@ export default function Directions() {
   const { t } = useT();
   const rows = [
     {
-      n: "01",
+      kicker: "Developer Tools & AI",
+      title: t("Developer tools and artificial intelligence"),
+      text: [
+        t("We look for ways to raise software quality when developers and AI agents work on the same code."),
+        t("We build linters, static analysis tools and integrations that automatically find bugs, redundant code and broken architecture rules."),
+        t("Our tools cover several programming languages and fit into the development workflows people already use."),
+      ],
+      tech: ["Rust", "TypeScript", "Kotlin", "Java", t("Static analysis"), t("AI agents")],
+      links: ["PfauLabs/tsuka", "PfauLabs/korsai", "PfauLabs/kotachi", "PfauLabs/jakiri", "PfauLabs/linters-agent-plugins"].map((k) => <ProjectLink k={k} key={k} />),
+      visual: <LinterDemo />,
+    },
+    {
       kicker: "Engine & Simulation",
       title: t("Game engines and simulation"),
       text: [
@@ -107,7 +127,6 @@ export default function Directions() {
       visual: <Chunk />,
     },
     {
-      n: "02",
       kicker: "Worlds & Platforms",
       title: t("Game platforms and virtual worlds"),
       text: [
@@ -120,20 +139,7 @@ export default function Directions() {
         // Creative+ has no page of its own yet: its developer's profile describes it
         <Link className="about-link" to="/team/noumenxn" key="creative">Creative+</Link>,
       ],
-      visual: <Platforms />,
-    },
-    {
-      n: "03",
-      kicker: "Developer Tools & AI",
-      title: t("Developer tools and artificial intelligence"),
-      text: [
-        t("We look for ways to raise software quality when developers and AI agents work on the same code."),
-        t("We build linters, static analysis tools and integrations that automatically find bugs, redundant code and broken architecture rules."),
-        t("Our tools cover several programming languages and fit into the development workflows people already use."),
-      ],
-      tech: ["Rust", "TypeScript", "Kotlin", "Java", t("Static analysis"), t("AI agents")],
-      links: ["PfauLabs/tsuka", "PfauLabs/korsai", "PfauLabs/kotachi", "PfauLabs/jakiri", "PfauLabs/linters-agent-plugins"].map((k) => <ProjectLink k={k} key={k} />),
-      visual: <LinterDemo />,
+      visual: <EditorShot caption={t("Creative+ — Visual Scripting Editor")} />,
     },
   ];
   return (
@@ -144,10 +150,10 @@ export default function Directions() {
           <h2 id="rnd" className="about-h2">{t("What we work on")}</h2>
         </Reveal>
         {rows.map((r, i) => (
-          <Reveal as="article" className={`direction${i % 2 ? " flip" : ""}`} key={r.n}>
+          <Reveal as="article" className={`direction${i % 2 ? " flip" : ""}`} key={r.kicker}>
             <div className="direction-text">
               <p className="direction-num">
-                <span>{r.n}</span> / {r.kicker}
+                <span>{String(i + 1).padStart(2, "0")}</span> / {r.kicker}
               </p>
               <h3 className="direction-title">{r.title}</h3>
               {r.text.map((p) => <p className="text-secondary" key={p}>{p}</p>)}

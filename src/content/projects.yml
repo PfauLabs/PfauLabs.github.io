@@ -112,6 +112,15 @@
     ru: "Показывает тик-регионы Folia на веб-карте BlueMap вживую: TPS, MSPT, сущности и игроки."
     ja: "Folia のティック領域を BlueMap 上にリアルタイム表示。TPS や MSPT、エンティティ数も見られます。"
   members: [andrey-pfau]
+# PfauLabs/mcwatch is a private repo: listed without `repo`, so the card has no dead source link
+- name: mcwatch
+  category: Minecraft
+  tech: [Go, ClickHouse, PostgreSQL]
+  description:
+    en: "Probes live Minecraft servers, keeps their history and serves analytics, search and server profiles."
+    ru: "Следит за Minecraft-серверами, хранит историю их состояния, даёт аналитику и поиск."
+    ja: "稼働中の Minecraft サーバーを監視して履歴を保存し、分析・検索・サーバー別プロフィールを提供。"
+  members: [andrey-pfau, spyme, victoria-andreevskaya]
 - repo: PfauLabs/PfauLabs.github.io
   name: pfaulabs.io
   url: https://pfaulabs.io/

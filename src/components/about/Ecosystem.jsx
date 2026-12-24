@@ -6,7 +6,7 @@ import { posts } from "../../content.js";
 import { useT } from "../../i18n.jsx";
 import { ProjectLink } from "./Directions.jsx";
 import LogoMark from "./LogoMark.jsx";
-import { Reveal, reducedMotion, useInView } from "./motion.jsx";
+import { Reveal, useInView, useReducedMotion } from "./motion.jsx";
 
 const C = 260, R = 190; // centre and ring radius in the 520×520 viewBox
 const at = (i, r = R) => {
@@ -25,7 +25,7 @@ export default function Ecosystem() {
   const [hover, setHover] = useState(null);
   const svg = useRef(null);
   const [ref, visible] = useInView({ margin: "0px" });
-  const still = reducedMotion();
+  const still = useReducedMotion();
   useEffect(() => {
     // SMIL dots: pause while the diagram is off screen
     if (!svg.current?.pauseAnimations) return;
