@@ -215,7 +215,7 @@ export default function CreativeEditorDemo({ model, full = false, active = true 
       let S;
       if (model.mode === "restore") {
         const r = model.restore;
-        r.k = Math.min(1, r.k + dt / RESTORE_S);
+        r.k = still ? 1 : Math.min(1, r.k + dt / RESTORE_S); // reduced motion: snap back, no glide
         const k = ease(r.k);
         const to = stateAt(L, baseT);
         S = { ...to, wire: null, pulses: [], flash: {}, glow: {} };

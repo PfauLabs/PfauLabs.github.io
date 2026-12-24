@@ -6,6 +6,10 @@ export const HEADER = 38;
 export const ROW = 22;
 export const PAD = 6;
 
+// The name a person gives the function in its Name field. The editor falls back to the node's internal
+// id (fn-d7409ee5 on the screenshot) only while the function is unnamed, so the demo shows a real name.
+const FN_NAME = "updateTest";
+
 // Port colours of the original editor
 const PINK = "#e65aa8";
 const BLUE = "#5b8def";
@@ -15,7 +19,7 @@ const GOLD = "#d9a23a";
 export const NODES = {
   fn: {
     title: "Function", sub: "control", head: "#1f6b5c", icon: "command", selected: true, w: 150,
-    rows: [{ out: "exec", label: "exec", align: "right" }, { field: "Name", value: "" }],
+    rows: [{ out: "exec", label: "exec", align: "right" }, { field: "Name", value: FN_NAME }],
   },
   update: {
     title: "Update test", sub: "action", head: "#2c5587", icon: "potion", selected: true, w: 178,
@@ -29,11 +33,11 @@ export const NODES = {
     ],
   },
   ret: {
-    title: "Return From Function", sub: "in fn-d7409ee5", head: "#2c5587", icon: "command", w: 180,
+    title: "Return From Function", sub: `in ${FN_NAME}`, head: "#2c5587", icon: "command", w: 180,
     rows: [{ in: "exec", label: "exec" }],
   },
   fout: {
-    title: "Function Output", sub: "in fn-d7409ee5", head: "#2f6a3b", icon: "command", selected: true, w: 180,
+    title: "Function Output", sub: `in ${FN_NAME}`, head: "#2f6a3b", icon: "command", selected: true, w: 180,
     rows: [
       { in: "data", color: PINK, label: "value" },
       { field: "Operand Kind", value: "String" },
@@ -55,7 +59,7 @@ export const NODES = {
     title: "Call Function", sub: "action", head: "#2c5587", icon: "pickaxe", w: 180,
     rows: [
       { in: "exec", out: "exec", label: "exec" },
-      { field: "Function", value: "fn-d7409ee5" },
+      { field: "Function", value: FN_NAME },
       { out: "data", color: PINK, label: "functionOutput", align: "right" },
     ],
   },
