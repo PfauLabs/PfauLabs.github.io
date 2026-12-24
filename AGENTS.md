@@ -1,12 +1,12 @@
 # Pfau Labs — как публиковать статьи и добавлять участников
 
-Репозиторий: `~/IdeaProjects/PfauLabs_cite` (GitHub: PfauLabs/PfauLabs.github.io).
+Репозиторий: GitHub PfauLabs/PfauLabs.github.io.
 Всё делается файлами в `src/content/`. После пуша в `main` сайт сам соберётся и обновится на pfaulabs.io.
 
 Подготовка (один раз):
 
 ```sh
-cd ~/IdeaProjects/PfauLabs_cite
+cd путь/к/вашему/клону/PfauLabs.github.io
 npm install
 ```
 
@@ -23,7 +23,8 @@ cp -r src/content/posts/article-template src/content/posts/my-article
 Имя папки — это адрес статьи: `pfaulabs.io/blog/my-article`.
 Только строчные латинские буквы, цифры и дефисы.
 
-Из копии удалите ненужное: `TickBudget.jsx` и `diagram.svg` — это примеры.
+Из копии удалите ненужное: `TickBudget.jsx` и `diagram.svg` — это примеры. Вместе с ними уберите из `index.mdx`
+строку `import TickBudget …`, тег `<TickBudget />` и картинку `diagram.svg`, иначе сборка упадёт.
 
 ### 2. Заполнить шапку `index.mdx`
 
@@ -124,7 +125,8 @@ npm run dev
    ```
    (в `main` напрямую или через PR — как принято в команде).
 
-Статья сама появится в блоге, на главной, на страницах тегов, в профиле автора, в RSS и sitemap.
+Статья сама появится в блоге, на страницах тегов, в профиле автора, в RSS и sitemap.
+На главной показываются только три самые свежие по `date` — статья со старой датой туда не попадёт.
 
 ### Черновики
 
@@ -163,11 +165,14 @@ repos:                            # публичные репозитории д
 ```sh
 npm run check
 git add src/content/team/jane-doe.yml
+# своя аватарка? добавьте и её, иначе на сайте её не будет:
+# git add public/avatars/jane.jpg
 git commit -m "team: add Jane Doe"
 git push
 ```
 
-Профиль, карточка на страницах Team и About, фильтр по автору в блоге появятся сами.
+Профиль и карточка на страницах Team и About появятся сами. В фильтре по автору в блоге участник
+появится после первой опубликованной статьи.
 Его статьи (где он указан в `authors`) и проекты подтянутся в профиль автоматически.
 
 ### Про репозитории
