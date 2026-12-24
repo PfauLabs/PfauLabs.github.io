@@ -1069,9 +1069,13 @@
     }
     .parallax > *,
     .viz-chunk svg,
-    .shot-frame,
-    .ced-node {
+    .shot-frame {
       transform: none !important;
+      transition: none;
+    }
+    // demo nodes are positioned by transform: only their transitions go, never the transform
+    .ced-node,
+    .ced-cursor {
       transition: none;
     }
     .editor-code,
