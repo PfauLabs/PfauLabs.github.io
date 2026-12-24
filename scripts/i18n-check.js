@@ -1,9 +1,10 @@
 // Fails if any t("…") in src/ has no ru or ja translation (missing ones would silently show English)
 import { readdirSync, readFileSync } from "node:fs";
 import { DICT } from "../src/i18n-dict.js";
+import { CATEGORIES } from "./content.js";
 
 const files = readdirSync("src", { recursive: true }).filter((f) => /\.jsx?$/.test(f) && !f.startsWith("content/") && !f.startsWith("i18n"));
-const used = new Set();
+const used = new Set(CATEGORIES); // shown via t(p.category)
 for (const f of files) {
   const src = readFileSync(`src/${f}`, "utf8");
   for (const [, s] of src.matchAll(/\bt\(\s*"((?:[^"\\]|\\.)*)"/g)) used.add(JSON.parse(`"${s}"`));

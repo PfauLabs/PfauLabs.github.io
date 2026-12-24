@@ -1,7 +1,7 @@
 // Client side of the content system: data comes from scripts/content.js via the virtual module
-import { posts, projects, team } from "virtual:content";
+import { categories, posts, projects, team } from "virtual:content";
 
-export { posts, projects, team };
+export { categories, posts, projects, team };
 
 export const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

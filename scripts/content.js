@@ -19,6 +19,9 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const REPO = /^[\w.-]+\/[\w.-]+$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const STATUSES = ["published", "draft"];
+export const CATEGORIES = ["Minecraft", "Developer Tools", "Libraries", "Applications", "Games"];
+const LANG_KEYS = ["en", "ru", "ja"];
+const PUBLIC = resolve(import.meta.dirname, "../public");
 
 const isDate = (d) => DATE.test(d) && !Number.isNaN(Date.parse(d));
 const list = (v) => (v == null ? [] : Array.isArray(v) ? v : [v]);
@@ -163,6 +166,19 @@ export function projectRepos(team) {
     v.ok(!p?.repo || REPO.test(p.repo), `${at}: repo must be owner/name`);
     v.ok(!p?.url || /^https?:\/\//.test(p.url), `${at}: url must be http(s)`);
     for (const id of list(p?.members)) v.ok(ids.has(id), `${at}: unknown member "${id}"`);
+    v.ok(!p?.category || CATEGORIES.includes(p.category), `${at}: category must be one of: ${CATEGORIES.join(", ")}`);
+    v.ok(list(p?.tech).length <= 3 && list(p?.tech).every((t) => typeof t === "string"), `${at}: tech is up to 3 strings`);
+    v.ok(p?.previewFit == null || p.previewFit === "contain", `${at}: previewFit can only be contain`);
+    v.ok(p?.featured == null || typeof p.featured === "boolean", `${at}: featured must be true or false`);
+    const d = p?.description;
+    v.ok(
+      d == null || typeof d === "string" || (typeof d === "object" && typeof d.en === "string" && Object.keys(d).every((k) => LANG_KEYS.includes(k))),
+      `${at}: description is a string or { en, ru, ja }`,
+    );
+    v.ok(
+      !p?.preview || /^https?:\/\//.test(p.preview) || (p.preview.startsWith("/") && existsSync(join(PUBLIC, p.preview))),
+      `${at}: preview ${p?.preview} must be a URL or a file in public/ (e.g. /projects/x.png)`,
+    );
     const key = (p?.repo ?? p?.name ?? "").toLowerCase();
     v.ok(!seen.has(key), `${at}: ${p?.repo ?? p?.name} is listed twice`);
     seen.add(key);
@@ -175,35 +191,38 @@ export function loadProjects(team) {
   const github = existsSync(GITHUB_CACHE) ? JSON.parse(readFileSync(GITHUB_CACHE, "utf8")) : {};
   const byKey = new Map();
   for (const p of projectRepos(team)) {
-    byKey.set((p.repo ?? p.name).toLowerCase(), { ...p, members: list(p.members), org: true });
+    byKey.set((p.repo ?? p.name).toLowerCase(), { ...p, members: list(p.members) });
   }
   // Members' own repos join the catalog; a repo already listed is merged, not duplicated
   for (const m of team) {
     for (const repo of m.repos) {
       const key = repo.toLowerCase();
-      const p = byKey.get(key) ?? byKey.set(key, { repo, members: [], org: false }).get(key);
+      const p = byKey.get(key) ?? byKey.set(key, { repo, members: [] }).get(key);
       if (!p.members.includes(m.id)) p.members.push(m.id);
     }
   }
   return [...byKey.values()].map((p) => {
     const gh = p.repo ? github[p.repo.toLowerCase()] : null;
+    // Manual text wins over GitHub; a language without its own translation falls back to English
+    const manual = typeof p.description === "string" ? { en: p.description } : (p.description ?? {});
+    const en = manual.en ?? gh?.description ?? "";
     return {
       key: (p.repo ?? p.name).toLowerCase(),
       name: p.name ?? gh?.name ?? p.repo.split("/")[1],
       repo: p.repo ?? "",
-      description: p.description ?? gh?.description ?? "",
+      description: { en, ru: manual.ru ?? en, ja: manual.ja ?? en },
+      category: p.category ?? "",
+      tech: p.tech ? list(p.tech) : gh?.language ? [gh.language] : [],
+      preview: p.preview ?? "",
+      previewFit: p.previewFit ?? "",
+      featured: Boolean(p.featured),
       url: p.url ?? gh?.homepage ?? "",
       repoUrl: gh?.url ?? (p.repo ? `https://github.com/${p.repo}` : ""),
       members: p.members,
-      org: p.org,
-      // null when GitHub data has never been fetched: the card then shows only what the config has
-      stats: gh && {
-        language: gh.language,
-        stars: gh.stars,
-        forks: gh.forks,
-        pushedAt: gh.pushedAt,
-        topics: gh.topics,
-      },
+      // Lab projects (PfauLabs repos and repo-less ones) vs members' own repos ("From the team").
+      // projects.yml may carry overrides for either kind.
+      org: !p.repo || p.repo.split("/")[0].toLowerCase() === "pfaulabs",
+      stars: gh?.stars ?? 0,
     };
   });
 }
@@ -234,6 +253,7 @@ export function contentPlugin() {
         `export const posts = [${meta.join(",\n")}];`,
         `export const team = ${JSON.stringify(team)};`,
         `export const projects = ${JSON.stringify(projects)};`,
+        `export const categories = ${JSON.stringify(CATEGORIES)};`,
       ].join("\n");
     },
     configureServer(server) {

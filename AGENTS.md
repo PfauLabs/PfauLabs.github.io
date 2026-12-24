@@ -183,6 +183,8 @@ git push
   уже есть в `src/content/projects.yml` или у другого участника — карточка будет одна,
   со всеми участниками.
 - Обновить данные GitHub локально: `npm run github`.
+- Карточку проекта можно настроить в `src/content/projects.yml`: категория, описание на en/ru/ja, до трёх
+  технологий, превью из `public/projects/`, `featured: true` для крупной карточки сверху. Поля — в `docs/CONTENT.md`.
 
 ---
 
