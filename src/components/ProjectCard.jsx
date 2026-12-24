@@ -1,50 +1,66 @@
-import { Link } from "react-router-dom";
-import { member } from "../content.js";
+import { Authors } from "./PostCard.jsx";
 import { useT } from "../i18n.jsx";
 
-export default function ProjectCard({ p }) {
-  const s = p.stats;
-  const { t, date } = useT();
+// Line icons for projects without their own preview image: one per category, drawn in the accent colour
+const ICONS = {
+  Minecraft: <path d="M24 6 40 15v18L24 42 8 33V15Zm0 0v18m0 0 16-9M24 24 8 15m16 9v18" />,
+  "Developer Tools": <path d="m17 15-9 9 9 9m14-18 9 9-9 9M27 11l-6 26" />,
+  Libraries: <path d="M24 8 42 17 24 26 6 17Zm-18 16 18 9 18-9M6 31l18 9 18-9" />,
+  Applications: <path d="M8 11h32v26H8Zm0 7h32M13 14.5h.01M17 14.5h.01" />,
+  Games: <path d="M15 17h18a8 8 0 0 1 0 16H15a8 8 0 0 1 0-16Zm1 4v8m-4-4h8m10-1h.01M33 28h.01" />,
+};
+
+function Preview({ p }) {
+  if (p.preview) {
+    const cls = `project-preview${p.previewFit === "contain" ? " project-preview-contain" : ""}`;
+    return <img className={cls} src={p.preview} alt="" loading="lazy" />;
+  }
   return (
-    <article className="project-card h-100">
-      <div className="d-flex justify-content-between align-items-start gap-2">
-        <h3 className="h5 fw-bold mb-1">
-          <a className="stretched-link-title" href={p.url || p.repoUrl} target="_blank" rel="noopener">{p.name}</a>
+    <div className="project-preview project-preview-blank" aria-hidden="true">
+      <svg viewBox="0 0 48 48" width="44" height="44" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {ICONS[p.category] ?? <circle cx="24" cy="24" r="10" />}
+      </svg>
+    </div>
+  );
+}
+
+export default function ProjectCard({ p, featured = false }) {
+  const { t, lang } = useT();
+  const href = p.url || p.repoUrl;
+  return (
+    <article className={`project-card h-100${featured ? " project-card-featured" : ""}`}>
+      <Preview p={p} />
+      <div className="project-body">
+        {p.category && <div className="project-category">{t(p.category)}</div>}
+        <h3 className={`${featured ? "h4" : "h5"} fw-bold mb-2`}>
+          {href ? <a className="stretched-link-title" href={href} target="_blank" rel="noopener">{p.name}</a> : p.name}
         </h3>
-        {s && (
-          <span className="small text-secondary text-nowrap" title={t("{stars} stars, {forks} forks", { stars: s.stars, forks: s.forks })}>
-            ★ {s.stars} · ⑂ {s.forks}
-          </span>
-        )}
-      </div>
-      {p.repo && <p className="small text-secondary font-monospace mb-2">{p.repo}</p>}
-      <p className="text-secondary flex-grow-1">{p.description}</p>
-      {s?.topics.length > 0 && (
-        <div className="d-flex flex-wrap gap-2 mb-3">
-          {s.topics.slice(0, 6).map((t) => <span className="tag-pill" key={t}>{t}</span>)}
+        <p className="text-secondary project-desc">{p.description[lang]}</p>
+        <div className="mt-auto">
+          {p.tech.length > 0 && (
+            <div className="d-flex flex-wrap gap-2 mb-3">
+              {p.tech.map((x) => <span className="tag-pill" key={x}>{x}</span>)}
+            </div>
+          )}
+          <div className="d-flex flex-wrap gap-3 small text-secondary align-items-center">
+            {p.members.length > 0 && <span><Authors ids={p.members} /></span>}
+            <span className="ms-auto d-flex gap-3">
+              {p.stars > 0 && <span title={t("{n} stars on GitHub", { n: p.stars })}>★ {p.stars}</span>}
+              {p.url && <a className="author-link" href={p.url} target="_blank" rel="noopener">{t("Website")}</a>}
+              {p.repoUrl && <a className="author-link" href={p.repoUrl} target="_blank" rel="noopener">{t("Source")}</a>}
+            </span>
+          </div>
         </div>
-      )}
-      <div className="d-flex flex-wrap gap-3 small text-secondary align-items-center">
-        {s?.language && <span><span className="lang-dot" aria-hidden="true" />{s.language}</span>}
-        {s?.pushedAt && <span>{t("Updated {date}", { date: date(s.pushedAt) })}</span>}
-        {p.url && p.repoUrl && <a className="author-link" href={p.repoUrl} target="_blank" rel="noopener">{t("Source")}</a>}
-        {p.members.length > 0 && (
-          <span className="ms-auto">
-            {p.members.map((id, i) => (
-              <span key={id}>{i > 0 && ", "}<Link className="author-link" to={`/team/${id}`}>{member(id)?.name}</Link></span>
-            ))}
-          </span>
-        )}
       </div>
     </article>
   );
 }
 
-export const ProjectGrid = ({ items }) => (
+export const ProjectGrid = ({ items, featured = false }) => (
   <div className="row g-4">
     {items.map((p) => (
-      <div className="col-md-6 col-lg-4" key={p.key}>
-        <ProjectCard p={p} />
+      <div className={featured ? "col-lg-6" : "col-md-6 col-xl-4"} key={p.key}>
+        <ProjectCard p={p} featured={featured} />
       </div>
     ))}
   </div>

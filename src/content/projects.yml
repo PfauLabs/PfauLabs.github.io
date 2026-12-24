@@ -1,37 +1,192 @@
 # Pfau Labs project catalog (/projects). Field reference: docs/CONTENT.md
 # Repos that members list in src/content/team/*.yml are added automatically;
 # a repo listed here and in a profile shows up once, with both attached.
+# Entries for members' own repos below only override how their card looks.
+
+# ---------- Lab ----------
 - repo: PfauLabs/mcrs
   name: mc.rs
   url: https://mc.rs/
+  category: Minecraft
+  featured: true
+  tech: [Rust, Bevy, wgpu]
+  preview: /projects/mcrs.jpg
+  description:
+    en: "Minecraft Java Edition rebuilt in Rust on Bevy ECS: a server, a client and reusable crates. Early stage."
+    ru: "Minecraft Java Edition на Rust и Bevy ECS: сервер, клиент и отдельные крейты. Ранняя стадия."
+    ja: "Rust と Bevy ECS で作り直した Minecraft Java Edition。サーバー、クライアント、クレート群。開発初期。"
   members: [andrey-pfau, spyme, victoria-andreevskaya]
+- repo: PfauLabs/korsai
+  category: Developer Tools
+  featured: true
+  tech: [Rust, rustc_driver, Cargo]
+  preview: /projects/korsai.jpg
+  description:
+    en: "Rust linter for whole Cargo workspaces: finds cross-crate bugs and AI slop that Clippy misses."
+    ru: "Линтер Rust для всего Cargo-воркспейса: ловит межкрейтовые баги и ИИ-слоп мимо Clippy."
+    ja: "Cargo ワークスペース全体を解析し、Clippy が見逃すバグや AI 由来のコードを検出する Rust 用リンター。"
+  members: [areg-iazychian, andrey-pfau]
 - repo: PfauLabs/PfauProtect
-  description: Append-only journal of world changes, item provenance and restore for Minecraft servers.
+  category: Minecraft
+  tech: [Kotlin, Canvas, RocksDB]
+  description:
+    en: "Griefing log and rollback for Canvas/Folia servers. Restores areas, stolen items included."
+    ru: "Журнал гриферства и откаты для Canvas/Folia: возвращает постройки и краденые предметы."
+    ja: "Canvas/Folia サーバー向けの荒らし記録とロールバック。盗まれたアイテムも元に戻せます。"
   members: [spyme, andrey-pfau]
 - name: PfauMC
   url: https://pfaumc.io/
-  description: The Minecraft server and community Pfau Labs grew out of.
+  category: Minecraft
+  preview: /projects/pfaumc.png
+  previewFit: contain
+  description:
+    en: "The Minecraft server and community Pfau Labs grew out of. Vanilla survival with build protection."
+    ru: "Minecraft-сервер, из которого выросла Pfau Labs: ванильное выживание с защитой построек."
+    ja: "Pfau Labs の原点となった Minecraft サーバーとコミュニティ。建築保護つきのバニラサバイバル。"
   members: [andrey-pfau, spyme, victoria-andreevskaya, noumenxn]
 - repo: PfauLabs/tsuka
-  members: [areg-iazychian, andrey-pfau]
-- repo: PfauLabs/korsai
+  category: Developer Tools
+  tech: [Rust, TypeScript, tsrs]
+  preview: /projects/tsuka.jpg
+  description:
+    en: "Whole-project TypeScript linter: finds cross-file bloat and AI slop that tsc and ESLint miss. No LLMs."
+    ru: "Линтер TypeScript для всего проекта: находит мусор и ИИ-слоп мимо tsc и ESLint. Без LLM."
+    ja: "tsc や ESLint が見逃すファイル間の無駄や AI 由来のコードを LLM なしで検出する TypeScript 用リンター。"
   members: [areg-iazychian, andrey-pfau]
 - repo: PfauLabs/kotachi
+  category: Developer Tools
+  tech: [Kotlin, K2 Analysis API, Gradle]
+  preview: /projects/kotachi.jpg
+  description:
+    en: "Kotlin linter for whole Gradle builds, Android and KMP included. Finds bugs and AI slop detekt misses."
+    ru: "Линтер Kotlin для всей Gradle-сборки, включая Android и KMP. Ловит баги и ИИ-слоп мимо detekt."
+    ja: "Android や KMP を含む Gradle ビルド全体を解析し、detekt が見逃す問題を検出する Kotlin 用リンター。"
   members: [areg-iazychian]
 - repo: PfauLabs/jakiri
+  category: Developer Tools
+  tech: [Java, javac, Gradle]
+  preview: /projects/jakiri.jpg
+  description:
+    en: "Java linter that compiles the whole Gradle or Maven project and finds bugs Error Prone misses."
+    ru: "Линтер Java: компилирует весь проект на Gradle или Maven и ловит баги мимо Error Prone."
+    ja: "Gradle/Maven プロジェクト全体をコンパイルし、Error Prone が見逃す問題を検出する Java 用リンター。"
   members: [areg-iazychian]
 - repo: PfauLabs/linters-agent-plugins
+  category: Developer Tools
+  tech: [Claude Code, Codex, Antigravity]
+  description:
+    en: "Lets Claude Code, Codex and Antigravity set up and run the Pfau Labs linters and fix what they find."
+    ru: "Плагин для Claude Code, Codex и Antigravity: агент запускает линтеры Pfau Labs и чинит найденное."
+    ja: "Claude Code・Codex・Antigravity が Pfau Labs のリンターを実行し、問題を修正できるプラグイン。"
   members: [areg-iazychian]
 - repo: PfauLabs/deslop-jvm-core
+  category: Libraries
+  tech: [Java, JVM bytecode]
+  description:
+    en: "Zero-dependency Java library behind the jakiri and kotachi linters: bytecode and resource scanners."
+    ru: "Java-библиотека без зависимостей для линтеров jakiri и kotachi: сканеры байткода и ресурсов."
+    ja: "jakiri と kotachi が使う依存ゼロの Java ライブラリ。バイトコードとリソースのスキャナー。"
   members: [areg-iazychian]
 - repo: PfauLabs/voice-bridge
+  category: Minecraft
+  tech: [Kotlin, Paper, Opus]
+  description:
+    en: "Paper/Folia plugin that lets Simple Voice Chat and Plasmo Voice players hear each other."
+    ru: "Плагин для Paper/Folia: игроки Simple Voice Chat и Plasmo Voice слышат друг друга."
+    ja: "Simple Voice Chat と Plasmo Voice のプレイヤー同士で会話できる Paper/Folia 用プラグイン。"
   members: [andrey-pfau]
 - repo: PfauLabs/pfaumc-voice-server
+  category: Minecraft
+  tech: [Rust, Redis, Docker]
+  description:
+    en: "Rust UDP relay that carries voice chat for all PfauMC game servers through one public port."
+    ru: "UDP-ретранслятор на Rust: голосовой чат всех серверов PfauMC через один публичный порт."
+    ja: "PfauMC の全サーバーのボイスチャットを 1 つの公開ポートで中継する Rust 製 UDP リレー。"
   members: [andrey-pfau]
 - repo: PfauLabs/bluemap-folia-regions
+  category: Minecraft
+  tech: [Java, Folia, BlueMap]
+  preview: /projects/bluemap-folia-regions.jpg
+  description:
+    en: "Shows Folia tick regions live on the BlueMap web map, with TPS, MSPT and entity counts."
+    ru: "Показывает тик-регионы Folia на веб-карте BlueMap вживую: TPS, MSPT, сущности и игроки."
+    ja: "Folia のティック領域を BlueMap 上にリアルタイム表示。TPS や MSPT、エンティティ数も見られます。"
   members: [andrey-pfau]
 - repo: PfauLabs/PfauLabs.github.io
   name: pfaulabs.io
   url: https://pfaulabs.io/
-  description: "This website: blog, team profiles and the project catalog."
+  category: Applications
+  tech: [React, Vite, MDX]
+  description:
+    en: "The site you are on: blog, team profiles and this project catalog. Static React on GitHub Pages."
+    ru: "Сайт, на котором вы сейчас: блог, команда и каталог проектов. Статический React на GitHub Pages."
+    ja: "いまご覧のサイト。ブログ、チーム、プロジェクト一覧。GitHub Pages 上の React 製。"
   members: [victoria-andreevskaya, andrey-pfau]
+
+# ---------- Members' own repos: overrides only, membership comes from team/*.yml ----------
+- repo: chifir4ik/overscreen
+  category: Minecraft
+  tech: [Java, Fabric]
+  description:
+    en: "Fabric mod that shows any window from your PC inside Minecraft and shares it with other players."
+    ru: "Мод для Fabric: выводит любое окно с компьютера в Minecraft и показывает его другим игрокам."
+    ja: "PC のウィンドウを Minecraft 内に表示し、他のプレイヤーと共有できる Fabric MOD。"
+- repo: deadlysunset/pfaumcmodel
+  category: Minecraft
+  tech: [Java, Paper, three.js]
+  description:
+    en: "Paper/Folia plugin that turns a WorldEdit selection into a link to a 3D model of the region."
+    ru: "Плагин для Paper/Folia: превращает выделение WorldEdit в ссылку на 3D-модель области."
+    ja: "WorldEdit の選択範囲を 3D モデルのページへのリンクにする Paper/Folia 用プラグイン。"
+- repo: deadlysunset/pingup
+  category: Applications
+  tech: [Next.js, TypeScript, PostgreSQL]
+  description:
+    en: "Uptime and cron monitoring for indie developers, with Telegram alerts and status pages. Self-hostable."
+    ru: "Мониторинг аптайма и cron для инди-разработчиков: алерты в Telegram и страницы статуса."
+    ja: "個人開発者向けの稼働・cron 監視。Telegram 通知とステータスページ。セルフホスト可。"
+- repo: deadlysunset/sudoku.koplugin
+  category: Games
+  tech: [Lua, KOReader]
+  preview: /projects/sudoku.jpg
+  previewFit: contain
+  description:
+    en: "Calm sudoku for KOReader on Kindle, Kobo and PocketBook, made for e-ink. 180 puzzles."
+    ru: "Спокойное судоку для KOReader на Kindle, Kobo и PocketBook под e-ink. 180 головоломок."
+    ja: "Kindle・Kobo・PocketBook の KOReader 向け、E Ink に合った数独。180 問収録。"
+- repo: deadlysunset/zengarden.koplugin
+  category: Games
+  tech: [Lua, KOReader]
+  preview: /projects/zengarden.jpg
+  previewFit: contain
+  description:
+    en: "A quiet Japanese garden builder for KOReader on e-ink readers. No currency, no unlocks."
+    ru: "Тихий конструктор японского сада для KOReader на e-ink. Без валюты и разблокировок."
+    ja: "E Ink 端末の KOReader で遊ぶ静かな日本庭園づくり。通貨もアンロックもなし。"
+- repo: noumenxn/jmcc-helper
+  category: Developer Tools
+  tech: [TypeScript, Python, VS Code]
+  preview: /projects/jmcc-helper.png
+  previewFit: contain
+  description:
+    en: "VS Code extension for JustMC Compilator: highlighting, autocomplete and one-key compile for .jc files."
+    ru: "Расширение VS Code для JustMC Compilator: подсветка, автодополнение и сборка .jc."
+    ja: "JustMC Compilator 向け VS Code 拡張。.jc のハイライト、補完、ワンキーでのコンパイル。"
+- repo: salatmaster/nahuya
+  category: Developer Tools
+  tech: [Claude Code, Shell]
+  preview: /projects/nahuya.svg
+  previewFit: contain
+  description:
+    en: "Claude Code plugin that reviews big changes before push and cuts code nothing needs."
+    ru: "Плагин для Claude Code: перед пушем проверяет крупные изменения и убирает лишний код."
+    ja: "push 前に大きな変更をレビューし、不要なコードを削る Claude Code 用プラグイン。"
+- repo: SPYmesu/madieasy
+  category: Applications
+  tech: [Kotlin Multiplatform, Compose, Ktor]
+  preview: /projects/madieasy.png
+  previewFit: contain
+  description:
+    en: "Unofficial MADI university app: schedules, room search and routes between buildings."
+    ru: "Неофициальное приложение МАДИ: расписание, поиск аудиторий и маршруты по корпусам."
+    ja: "MADI 大学の非公式アプリ。時間割、教室検索、建物間の経路案内。"

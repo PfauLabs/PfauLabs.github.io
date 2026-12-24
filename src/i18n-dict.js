@@ -98,8 +98,18 @@ export const DICT = {
     "Engines, tools and plugins we build and maintain. Most of them are open source.":
       "Движки, инструменты и плагины, которые мы создаём и поддерживаем. Большинство — с открытым кодом.",
     "From the team": "От команды",
-    "{stars} stars, {forks} forks": "Звёзд: {stars}, форков: {forks}",
     Source: "Исходники",
+    Website: "Сайт",
+    "{n} stars on GitHub": "Звёзд на GitHub: {n}",
+    Featured: "Избранное",
+    "Lab projects": "Проекты лаборатории",
+    Category: "Категория",
+    All: "Все",
+    Minecraft: "Minecraft",
+    "Developer Tools": "Инструменты разработчика",
+    Libraries: "Библиотеки",
+    Applications: "Приложения",
+    Games: "Игры",
   },
   ja: {
     // Layout
@@ -193,7 +203,17 @@ export const DICT = {
     "Engines, tools and plugins we build and maintain. Most of them are open source.":
       "私たちが開発・保守しているエンジン、ツール、プラグイン。そのほとんどはオープンソースです。",
     "From the team": "チームから",
-    "{stars} stars, {forks} forks": "スター {stars}、フォーク {forks}",
     Source: "ソース",
+    Website: "サイト",
+    "{n} stars on GitHub": "GitHub のスター {n}",
+    Featured: "注目",
+    "Lab projects": "ラボのプロジェクト",
+    Category: "カテゴリ",
+    All: "すべて",
+    Minecraft: "Minecraft",
+    "Developer Tools": "開発者ツール",
+    Libraries: "ライブラリ",
+    Applications: "アプリ",
+    Games: "ゲーム",
   },
 };

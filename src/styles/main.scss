@@ -286,9 +286,19 @@ h2,
     font-size: 0.75rem;
     color: rgb(var(--fg-rgb) / 0.5);
   }
+  &:is(button) {
+    background: none;
+    font-size: 0.9rem;
+    padding: 0.35rem 0.85rem;
+  }
   &:hover {
     border-color: var(--accent-ink);
     color: var(--accent-ink);
+  }
+  &.active {
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bs-body-bg);
   }
 }
 .search {
@@ -515,7 +525,7 @@ h2,
 .project-card {
   @extend %card-base;
   position: relative;
-  padding: 1.5rem;
+  overflow: hidden;
   &:hover {
     border-color: rgb(var(--fg-rgb) / 0.25);
   }
@@ -525,13 +535,51 @@ h2,
     inset: 0;
   }
 }
-.lang-dot {
-  display: inline-block;
-  width: 0.6rem;
-  height: 0.6rem;
-  border-radius: 50%;
-  margin-right: 0.35rem;
-  background: var(--accent-ink);
+.project-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 1.25rem 1.5rem 1.5rem;
+}
+// One frame for every preview: screenshots fill it, the blank one shows a category icon
+.project-preview {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  background: rgb(var(--fg-rgb) / 0.04);
+  border-bottom: 1px solid rgb(var(--fg-rgb) / 0.06);
+}
+.project-preview-blank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-ink);
+}
+// Logos, icons and portrait screenshots: whole image, centred, never cropped
+.project-preview-contain {
+  object-fit: contain;
+  padding: 1.25rem;
+}
+.project-card-featured .project-preview {
+  aspect-ratio: 2.4 / 1;
+}
+.project-category {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgb(var(--fg-rgb) / 0.5);
+  margin-bottom: 0.35rem;
+}
+// Side-by-side cards share a height, so the text is capped at three lines; stacked on phones it isn't
+.project-desc {
+  @include media-breakpoint-up(md) {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+  }
 }
 
 main {
