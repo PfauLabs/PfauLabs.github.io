@@ -1,6 +1,6 @@
 // Research & Development: three alternating rows (text | visual), each with its own visual
-import { useRef } from "react";
-import editorShot from "../../assets/creative-plus-editor.webp";
+import { useRef, useState } from "react";
+import CreativeEditorDemo, { createDemoModel } from "./CreativeEditorDemo.jsx";
 import { Link } from "react-router-dom";
 import { project } from "../../content.js";
 import { useT } from "../../i18n.jsx";
@@ -77,23 +77,37 @@ function Chunk() {
   );
 }
 
-// Worlds & Platforms: a real Creative+ editor screenshot; click opens it full size in a native <dialog>
-function EditorShot({ caption }) {
+// Worlds & Platforms: the Creative+ editor, rebuilt as a live demo. Expand opens the same demo
+// (same model, so the same moment of the loop) in a native <dialog>; Esc closes it.
+function EditorDemo({ caption }) {
   const { t } = useT();
   const dialog = useRef(null);
+  const model = useRef(null);
+  model.current ??= createDemoModel();
+  const [full, setFull] = useState(false);
+  const open = () => {
+    setFull(true);
+    dialog.current.showModal();
+  };
   return (
     <figure className="viz shot">
-      <button type="button" className="shot-frame" onClick={() => dialog.current.showModal()} aria-label={caption}>
-        <img src={editorShot} alt={caption} width="1370" height="735" loading="lazy" />
-      </button>
+      <div className="shot-frame">
+        <CreativeEditorDemo model={model.current} active={!full} />
+        <button type="button" className="ced-expand" onClick={open} aria-label={t("Expand")} title={t("Expand")}>
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <path d="M10 2h4v4M6 14H2v-4M14 2 9.5 6.5M2 14l4.5-4.5" />
+          </svg>
+        </button>
+      </div>
       <figcaption>{caption}</figcaption>
       <dialog
         ref={dialog}
         className="shot-lightbox"
         aria-label={caption}
+        onClose={() => setFull(false)}
         onClick={(e) => e.target === e.currentTarget && dialog.current.close()} // click on the backdrop closes
       >
-        <img src={editorShot} alt={caption} width="1370" height="735" />
+        {full && <CreativeEditorDemo model={model.current} full />}
         <button type="button" className="shot-close" onClick={() => dialog.current.close()} aria-label={t("Close")}>×</button>
       </dialog>
     </figure>
@@ -139,7 +153,7 @@ export default function Directions() {
         // Creative+ has no page of its own yet: its developer's profile describes it
         <Link className="about-link" to="/team/noumenxn" key="creative">Creative+</Link>,
       ],
-      visual: <EditorShot caption={t("Creative+ — Visual Scripting Editor")} />,
+      visual: <EditorDemo caption={t("Creative+ — Visual Scripting Editor")} />,
     },
   ];
   return (
