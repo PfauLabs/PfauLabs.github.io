@@ -1,7 +1,7 @@
 // Hero visual: a slowly turning wireframe cube made of N³ voxels, a few lit in Pfau green.
 // Canvas 2D, ~400 line segments per frame; the loop runs only while the canvas is on screen.
 import { useEffect, useRef } from "react";
-import { reducedMotion, useInView, useThemeColors } from "./motion.jsx";
+import { useInView, useReducedMotion, useThemeColors } from "./motion.jsx";
 
 const N = 6;
 // Lit voxels (grid coords 0..N-1); a short diagonal "path" plus a few strays
@@ -20,6 +20,7 @@ export default function VoxelCube() {
   const canvas = useRef(null);
   const [wrap, visible] = useInView({ margin: "0px" });
   const colors = useThemeColors();
+  const still = useReducedMotion();
   const pointer = useRef({ x: 0, y: 0 });
   const angle = useRef({ yaw: 0.7, pitch: -0.5, tx: 0, ty: 0 });
 
@@ -38,7 +39,6 @@ export default function VoxelCube() {
   useEffect(() => {
     const c = canvas.current;
     const ctx = c.getContext("2d");
-    const still = reducedMotion();
     let raf = 0;
     const s = (v) => (v / (N / 2)) - 1; // grid coord 0..N → -1..1
 
@@ -125,7 +125,7 @@ export default function VoxelCube() {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", resize);
     };
-  }, [visible, colors]);
+  }, [visible, colors, still]);
 
   return (
     <div ref={wrap} className="voxel-cube" aria-hidden="true">

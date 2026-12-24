@@ -181,6 +181,8 @@ export const DICT = {
       "Свобода творчества.",
     "Most of our projects are open source. We share technical solutions, publish research results and invite developers to take part in our projects.":
       "Большая часть наших проектов доступна с открытым исходным кодом. Мы делимся техническими решениями, публикуем результаты исследований и приглашаем разработчиков участвовать в развитии наших проектов.",
+    "Creative+ — Visual Scripting Editor": "Creative+ — визуальный редактор скриптов",
+    Close: "Закрыть",
     "Read our blog":
       "Читать блог",
     "Who works on what.": "Кто чем занимается.",
@@ -414,6 +416,8 @@ export const DICT = {
       "創造の自由。",
     "Most of our projects are open source. We share technical solutions, publish research results and invite developers to take part in our projects.":
       "プロジェクトの多くはオープンソースです。技術的な解決策を共有し、研究成果を公開し、開発者のみなさんの参加を歓迎しています。",
+    "Creative+ — Visual Scripting Editor": "Creative+ — ビジュアルスクリプトエディタ",
+    Close: "閉じる",
     "Read our blog":
       "ブログを読む",
     "Who works on what.": "誰が何を担当しているか。",

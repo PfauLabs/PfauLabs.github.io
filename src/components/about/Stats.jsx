@@ -1,22 +1,28 @@
 // "Lab in numbers": counts come from build-time data (projects.yml, team/, github.json), never fetched live
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { labStats } from "../../content.js";
 import { useT } from "../../i18n.jsx";
-import { reducedMotion, useInView } from "./motion.jsx";
+import { useInView, useReducedMotion } from "./motion.jsx";
 
 function Counter({ to, run }) {
   const [n, setN] = useState(0);
+  const still = useReducedMotion();
+  const done = useRef(null); // the target already shown in full: never count it up again
   useEffect(() => {
     if (!run) return;
-    if (reducedMotion()) return setN(to);
+    if (still || done.current === to) {
+      done.current = to;
+      return setN(to);
+    }
     const start = performance.now();
     let raf = requestAnimationFrame(function step(now) {
       const k = Math.min(1, (now - start) / 1200);
       setN(Math.round(to * (1 - (1 - k) ** 3))); // ease-out
       if (k < 1) raf = requestAnimationFrame(step);
+      else done.current = to;
     });
     return () => cancelAnimationFrame(raf);
-  }, [to, run]);
+  }, [to, run, still]);
   return n.toLocaleString();
 }
 
