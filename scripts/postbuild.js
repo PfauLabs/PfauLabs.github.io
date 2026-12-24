@@ -60,7 +60,10 @@ const routes = [
   page("/blog", { title: "Blog", description: "Technical articles, research and experiments from the Pfau Labs engineering team." }),
   page("/projects", { title: "Projects", description: "Open-source engines, tools, linters and plugins from Pfau Labs and its team." }),
   page("/team", { title: "Team", description: "The people behind Pfau Labs." }),
-  page("/about", { title: "About" }),
+  page("/about", {
+    title: "About",
+    description: "Pfau Labs is an independent engineering lab building technology for virtual worlds: game engines, developer tools and live game platforms.",
+  }),
   ...posts.map((p) =>
     page(`/blog/${p.slug}`, {
       title: p.title,
