@@ -29,6 +29,7 @@
 - repo: PfauLabs/PfauProtect
   category: Minecraft
   tech: [Kotlin, Canvas, RocksDB]
+  preview: /projects/pfauprotect.jpg
   description:
     en: "Griefing log and rollback for Canvas/Folia servers. Restores areas, stolen items included."
     ru: "Журнал гриферства и откаты для Canvas/Folia: возвращает постройки и краденые предметы."
@@ -37,8 +38,7 @@
 - name: PfauMC
   url: https://pfaumc.io/
   category: Minecraft
-  preview: /projects/pfaumc.png
-  previewFit: contain
+  preview: /projects/pfaumc.jpg
   description:
     en: "The Minecraft server and community Pfau Labs grew out of. Vanilla survival with build protection."
     ru: "Minecraft-сервер, из которого выросла Pfau Labs: ванильное выживание с защитой построек."
@@ -117,6 +117,7 @@
   url: https://pfaulabs.io/
   category: Applications
   tech: [React, Vite, MDX]
+  preview: /projects/pfaulabs-io.jpg
   description:
     en: "The site you are on: blog, team profiles and this project catalog. Static React on GitHub Pages."
     ru: "Сайт, на котором вы сейчас: блог, команда и каталог проектов. Статический React на GitHub Pages."
@@ -127,6 +128,7 @@
 - repo: chifir4ik/overscreen
   category: Minecraft
   tech: [Java, Fabric]
+  preview: /projects/overscreen.jpg
   description:
     en: "Fabric mod that shows any window from your PC inside Minecraft and shares it with other players."
     ru: "Мод для Fabric: выводит любое окно с компьютера в Minecraft и показывает его другим игрокам."
@@ -134,6 +136,7 @@
 - repo: deadlysunset/pfaumcmodel
   category: Minecraft
   tech: [Java, Paper, three.js]
+  preview: /projects/pfaumcmodel.jpg
   description:
     en: "Paper/Folia plugin that turns a WorldEdit selection into a link to a 3D model of the region."
     ru: "Плагин для Paper/Folia: превращает выделение WorldEdit в ссылку на 3D-модель области."
@@ -141,6 +144,7 @@
 - repo: deadlysunset/pingup
   category: Applications
   tech: [Next.js, TypeScript, PostgreSQL]
+  preview: /projects/pingup.jpg
   description:
     en: "Uptime and cron monitoring for indie developers, with Telegram alerts and status pages. Self-hostable."
     ru: "Мониторинг аптайма и cron для инди-разработчиков: алерты в Telegram и страницы статуса."
