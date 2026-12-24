@@ -237,7 +237,7 @@
     stroke-width: 0.8;
   }
 
-  // Creative+ screenshot: rounded frame, thin border, soft shadow; lifts a little on hover
+  // Creative+ demo frame: rounded, thin border, soft shadow; lifts a little on hover
   .shot {
     margin: 0;
     figcaption {
@@ -248,57 +248,38 @@
     }
   }
   .shot-frame {
-    display: block;
-    width: 100%;
-    padding: 0;
+    position: relative;
     border: 1px solid var(--line);
     border-radius: 0.75rem;
     overflow: hidden;
-    background: #11161a; // the editor's own canvas colour, shown while the image loads
     box-shadow: 0 18px 44px rgb(0 0 0 / 0.22);
-    cursor: zoom-in;
     transition:
       transform 0.35s ease,
       box-shadow 0.35s ease;
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    &:hover,
-    &:focus-visible {
-      transform: translateY(-4px) scale(1.01);
+    &:hover {
+      transform: translateY(-4px);
       box-shadow: 0 28px 60px rgb(0 0 0 / 0.3);
-    }
-    &:focus-visible {
-      outline: 2px solid var(--accent-ink);
-      outline-offset: 3px;
     }
   }
   .shot-lightbox {
-    max-width: min(96vw, 1400px);
-    max-height: 94vh;
+    width: min(96vw, 1400px);
+    height: min(90vh, 860px);
+    max-width: none;
+    max-height: none;
     padding: 0;
-    border: 1px solid var(--line);
+    border: 1px solid rgb(255 255 255 / 0.12);
     border-radius: 0.75rem;
-    background: #11161a;
+    background: #11151a;
     overflow: hidden;
     &::backdrop {
       background: rgb(0 0 0 / 0.75);
     }
-    img {
-      display: block;
-      max-width: 100%;
-      max-height: 94vh;
-      width: auto;
-      height: auto;
-      cursor: zoom-out;
-    }
   }
   .shot-close {
     position: absolute;
-    top: 0.5rem;
-    right: 0.5rem;
+    top: 0.6rem;
+    right: 0.6rem;
+    z-index: 3;
     width: 2.25rem;
     height: 2.25rem;
     border: 1px solid rgb(255 255 255 / 0.25);
@@ -307,6 +288,253 @@
     color: #fff;
     font-size: 1.25rem;
     line-height: 1;
+  }
+
+  // ---------- Creative+ editor demo (always dark, like the real editor) ----------
+  .ced {
+    --ced-bg: #11151a;
+    position: relative;
+    overflow: hidden;
+    background-color: var(--ced-bg);
+    background-image: radial-gradient(circle, rgb(255 255 255 / 0.09) 1px, transparent 1.3px);
+    color: #d5dbe1;
+    font-family: Inter, system-ui, sans-serif;
+    touch-action: pan-y; // compact view: vertical page scroll always wins on touch
+    user-select: none;
+    &.ced-full {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      &:active {
+        cursor: grabbing;
+      }
+    }
+  }
+  .ced-world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 0 0;
+  }
+  .ced-wires {
+    position: absolute;
+    inset: 0;
+    overflow: visible;
+    pointer-events: none;
+  }
+  .ced-edge {
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    &.exec {
+      stroke: #e9edf1;
+    }
+  }
+  .ced-wire {
+    stroke-dasharray: 5 4;
+  }
+  .ced-pulse {
+    opacity: 0;
+  }
+  .ced-node {
+    position: absolute;
+    top: 0;
+    left: 0;
+    transform-origin: 50% 50%;
+    background: #1b2027;
+    border: 1.5px solid #343c47;
+    border-radius: 7px;
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.45);
+    font-size: 11.5px;
+    transition: border-color 0.2s;
+    &.selected {
+      border-color: #c8932e; // the editor's thin gold selection outline
+      box-shadow:
+        0 0 0 1px rgb(200 147 46 / 0.35),
+        0 8px 20px rgb(0 0 0 / 0.45);
+    }
+  }
+  .ced-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 38px;
+    padding: 0 9px;
+    border-radius: 5px 5px 0 0;
+    cursor: grab;
+    b {
+      display: block;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+    small {
+      display: block;
+      color: rgb(255 255 255 / 0.75);
+      font-size: 10.5px;
+      line-height: 1.2;
+    }
+  }
+  .ced-icon {
+    flex: none;
+    image-rendering: pixelated;
+  }
+  .ced-body {
+    padding: 6px 0;
+  }
+  .ced-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 12px;
+    &.right {
+      justify-content: flex-end;
+    }
+  }
+  .ced-label {
+    color: #aab3bd;
+    white-space: nowrap;
+  }
+  .ced-field {
+    flex: 1;
+    min-width: 0;
+    height: 17px;
+    margin-left: auto;
+    max-width: 92px;
+    padding: 0 6px;
+    border-radius: 3px;
+    background: #12161b;
+    color: #e7ebef;
+    font-family: $font-family-monospace;
+    font-size: 10.5px;
+    line-height: 17px;
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    &.focus {
+      box-shadow: 0 0 0 1px #5b8def;
+      &::after {
+        content: "";
+        display: inline-block;
+        width: 1px;
+        height: 11px;
+        margin-left: 1px;
+        vertical-align: -1px;
+        background: #e7ebef;
+        animation: ced-caret 0.8s steps(1) infinite;
+      }
+    }
+  }
+  // --glow is driven by the demo every frame (inline); --hover by the pointer, so they never fight
+  .ced-port {
+    --glow: 0;
+    --hover: 0;
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    transform: translateY(-50%);
+    cursor: crosshair;
+    &.in {
+      left: -5px;
+    }
+    &.out {
+      right: -5px;
+    }
+    &.data {
+      border-radius: 50%;
+      border: 2px solid var(--port);
+      background: #1b2027;
+      box-shadow: 0 0 calc(max(var(--glow), var(--hover)) * 10px) calc(max(var(--glow), var(--hover)) * 2px) var(--port);
+    }
+    &.exec {
+      // white arrow, like the editor's execution pins
+      width: 0;
+      height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+      border-left: 7px solid #e9edf1;
+      filter: drop-shadow(0 0 calc(max(var(--glow), var(--hover)) * 6px) #fff);
+      &.in {
+        left: -1px;
+      }
+      &.out {
+        right: -6px;
+      }
+    }
+    &:hover {
+      --hover: 0.9;
+    }
+  }
+  .ced-cursor {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    transform-origin: 1px 1px;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.5));
+    transition: opacity 0.3s;
+  }
+  .ced-minimap {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    height: 64px; // fixed height: a tall (narrow-screen) world gets a slim map, not a tall one
+    width: auto;
+    border: 1px solid rgb(255 255 255 / 0.12);
+    border-radius: 4px;
+    background: rgb(10 13 16 / 0.85);
+    pointer-events: none;
+    rect {
+      opacity: 0.9;
+    }
+    .ced-mini-frame {
+      fill: none;
+      stroke: #c8932e;
+      stroke-width: 6;
+      opacity: 0.6;
+    }
+  }
+  .ced-toolbar {
+    position: absolute;
+    top: 0.6rem;
+    left: 0.6rem;
+    display: flex;
+    gap: 0.4rem;
+    button {
+      width: 2.25rem;
+      height: 2.25rem;
+      border: 1px solid rgb(255 255 255 / 0.2);
+      border-radius: 0.5rem;
+      background: rgb(0 0 0 / 0.5);
+      color: #fff;
+      font-size: 0.85rem;
+      &:hover {
+        border-color: #c8932e;
+      }
+    }
+  }
+  .ced-expand {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 0.45rem;
+    background: rgb(0 0 0 / 0.55);
+    color: #fff;
+    &:hover {
+      border-color: #c8932e;
+    }
   }
 
   // 03 editor
@@ -819,6 +1047,12 @@
   }
 }
 
+@keyframes ced-caret {
+  50% {
+    opacity: 0;
+  }
+}
+
 @keyframes about-fade {
   from {
     opacity: 0;
@@ -835,7 +1069,8 @@
     }
     .parallax > *,
     .viz-chunk svg,
-    .shot-frame {
+    .shot-frame,
+    .ced-node {
       transform: none !important;
       transition: none;
     }
