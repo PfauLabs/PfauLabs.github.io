@@ -223,6 +223,7 @@ export function loadProjects(team) {
       // projects.yml may carry overrides for either kind.
       org: !p.repo || p.repo.split("/")[0].toLowerCase() === "pfaulabs",
       stars: gh?.stars ?? 0,
+      language: gh?.language ?? "",
     };
   });
 }

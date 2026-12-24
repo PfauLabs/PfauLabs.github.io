@@ -9,6 +9,17 @@ export const member = (id) => team.find((m) => m.id === id);
 export const postsBy = (id) => posts.filter((p) => p.authors.includes(id));
 export const projectsOf = (id) => projects.filter((p) => p.members.includes(id));
 export const authorsUsed = team.filter((m) => postsBy(m.id).length);
+export const project = (key) => projects.find((p) => p.key === key.toLowerCase());
+
+// /about "Lab in numbers": lab projects only (members' own repos excluded), from build-time GitHub data.
+// A figure that has no data (e.g. github.json never fetched) comes out 0 and is hidden by the page.
+const lab = projects.filter((p) => p.org);
+export const labStats = {
+  projects: lab.length,
+  members: team.length,
+  stars: lab.reduce((n, p) => n + p.stars, 0),
+  languages: new Set(lab.map((p) => p.language).filter(Boolean)).size,
+};
 
 // All tags with how often they're set and how often they're only mentioned in the text
 export const tags = [...new Set(posts.flatMap((p) => p.tags))]
